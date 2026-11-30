@@ -1,0 +1,45 @@
+{
+  "kind": "feature",
+  "title": "Ready notifier features",
+  "description": "The one thing the notifier does: text a customer when their order is ready.",
+  "sources": [
+    {
+      "path": "notifier/notifier.js",
+      "symbol": "ReadyNotifier"
+    }
+  ],
+  "entities": [
+    {
+      "id": "ready-text",
+      "name": "Text when ready",
+      "description": "The customer is texted once when their order is ready.",
+      "sources": [
+        {
+          "path": "notifier/notifier.js",
+          "symbol": "ReadyNotifier.onReady"
+        }
+      ],
+      "behavior": "One text per ready order, only if a phone number was given.",
+      "outcome": "Customers arrive when the bread is warm.",
+      "constraints": [
+        "No number, no text."
+      ],
+      "implementation": [
+        {
+          "path": "notifier/notifier.js",
+          "symbol": "ReadyNotifier.onReady"
+        },
+        {
+          "path": "notifier/notifier.js",
+          "symbol": "ReadyNotifier.sendText"
+        }
+      ]
+    }
+  ],
+  "relatedViews": [
+    {
+      "ref": "api#use-case",
+      "relationship": "Handing over an order sends the event that triggers the text."
+    }
+  ]
+}

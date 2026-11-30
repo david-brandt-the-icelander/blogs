@@ -1,0 +1,24 @@
+{
+  "kind": "area",
+  "title": "Order API",
+  "description": "What the order API is for, and where it stops.",
+  "entities": [
+    {
+      "id": "api",
+      "title": "Order API",
+      "summary": "Takes orders, keeps the schedule and charges cards.",
+      "purpose": "The one place that decides whether an order exists, is paid and is ready.",
+      "boundaries": [
+        "Does not text customers; it sends an event",
+        "Never stores a card number"
+      ],
+      "evidenceStatus": "source-verified",
+      "sources": [
+        {
+          "path": "api/server.js",
+          "symbol": "fetch"
+        }
+      ]
+    }
+  ]
+}

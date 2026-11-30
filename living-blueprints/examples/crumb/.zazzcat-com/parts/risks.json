@@ -1,0 +1,41 @@
+{
+  "kind": "risks",
+  "title": "Crumb risks",
+  "description": "What could stop customers getting their bread, and what is done about it.",
+  "entities": [
+    {
+      "id": "oversell",
+      "title": "Two customers take the last place",
+      "summary": "Two orders race for the eighth place in a slot.",
+      "likelihood": "medium",
+      "impact": "high: a customer arrives to no bread",
+      "status": "mitigated",
+      "mitigation": "Places are reserved inside a database transaction; the second reservation fails.",
+      "owner": "Developer",
+      "relationships": [
+        {
+          "ref": "api#verification/slot-never-oversold",
+          "relation": "verified-by",
+          "description": "The test that shows the mitigation holds."
+        }
+      ]
+    },
+    {
+      "id": "sms-sender",
+      "title": "Texts stop arriving",
+      "summary": "The SMS provider can block a new sender name until it is registered.",
+      "likelihood": "medium",
+      "impact": "medium: customers arrive late, bread goes cold",
+      "status": "open",
+      "owner": "Shop owner",
+      "relationships": [
+        {
+          "ref": "notifier#blockers/sms-sender-registration",
+          "relation": "relates-to",
+          "description": "The registration is under way and blocks launch."
+        }
+      ],
+      "mitigation": "Register the sender name before launch; customers can still collect without a text."
+    }
+  ]
+}

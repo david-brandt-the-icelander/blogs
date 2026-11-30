@@ -1,0 +1,28 @@
+{
+  "kind": "backlog",
+  "title": "Ready notifier backlog",
+  "description": "Work wanted in the notifier.",
+  "entities": [
+    {
+      "id": "ready-text-retry",
+      "title": "Retry a failed text",
+      "type": "defect",
+      "status": "proposed",
+      "summary": "A text the provider refuses once is never sent again.",
+      "expected": "A failed send is retried twice.",
+      "observed": "The failure is logged and forgotten.",
+      "origin": {
+        "kind": "review",
+        "by": "Reviewing agent",
+        "date": "2026-11-20"
+      },
+      "evidenceStatus": "documented",
+      "sources": [
+        {
+          "path": "notifier/notifier.js",
+          "symbol": "ReadyNotifier.sendText"
+        }
+      ]
+    }
+  ]
+}

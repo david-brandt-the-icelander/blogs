@@ -1,0 +1,39 @@
+{
+  "kind": "glossary",
+  "title": "Crumb glossary",
+  "description": "The words that mean something particular in Crumb.",
+  "entities": [
+    {
+      "id": "slot",
+      "title": "Slot",
+      "summary": "A fifteen-minute pickup window that holds at most eight orders.",
+      "notToBeConfusedWith": [
+        "Cutoff: the evening before, after which a day's slots close"
+      ]
+    },
+    {
+      "id": "cutoff",
+      "title": "Cutoff",
+      "summary": "20:00 on the evening before a pickup day, after which its slots stop taking orders.",
+      "notToBeConfusedWith": [
+        "Slot: one pickup window"
+      ]
+    },
+    {
+      "id": "ready",
+      "title": "Ready",
+      "summary": "The baker has the order at the counter; the customer is texted.",
+      "notToBeConfusedWith": [
+        "Paid: the card has been charged, the loaves are not yet baked"
+      ]
+    },
+    {
+      "id": "paid",
+      "title": "Paid",
+      "summary": "The card has been charged and the order is on the baker's list; the loaves are not yet baked.",
+      "notToBeConfusedWith": [
+        "Ready: the bread is at the counter"
+      ]
+    }
+  ]
+}

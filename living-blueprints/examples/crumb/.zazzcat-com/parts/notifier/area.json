@@ -1,0 +1,24 @@
+{
+  "kind": "area",
+  "title": "Ready notifier",
+  "description": "What the ready notifier is for, and where it stops.",
+  "entities": [
+    {
+      "id": "notifier",
+      "title": "Ready notifier",
+      "summary": "Texts a customer when their order is ready.",
+      "purpose": "Reacts to a ready event, looks up the customer's number and has the SMS provider deliver one text.",
+      "boundaries": [
+        "Does not decide when an order is ready; the baker does",
+        "Sends nothing to a customer who gave no number"
+      ],
+      "evidenceStatus": "source-verified",
+      "sources": [
+        {
+          "path": "notifier/notifier.js",
+          "symbol": "ReadyNotifier"
+        }
+      ]
+    }
+  ]
+}

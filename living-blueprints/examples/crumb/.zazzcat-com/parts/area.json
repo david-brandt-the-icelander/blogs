@@ -1,0 +1,24 @@
+{
+  "kind": "area",
+  "title": "Crumb",
+  "description": "What Crumb is for, and what it leaves to the shop.",
+  "entities": [
+    {
+      "id": "crumb",
+      "title": "Crumb",
+      "summary": "A bakery's pre-order system: storefront, order API and ready notifier.",
+      "purpose": "Lets regulars reserve and pay for bread, tells the baker what to bake and tells customers when it is ready.",
+      "boundaries": [
+        "Does not run the till; walk-in sales stay on the shop's register",
+        "Does not deliver"
+      ],
+      "evidenceStatus": "documented",
+      "sources": [
+        {
+          "path": "README.md",
+          "symbol": "Crumb"
+        }
+      ]
+    }
+  ]
+}

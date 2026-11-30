@@ -1,0 +1,38 @@
+{
+  "kind": "decisions",
+  "title": "Order API decisions",
+  "description": "A choice about the order API that waits on the baker.",
+  "entities": [
+    {
+      "id": "refund-window",
+      "title": "How long may a paid order be cancelled?",
+      "summary": "Until ready, or until an hour before its slot.",
+      "status": "open",
+      "context": "A customer who cancels five minutes before their slot leaves the baker with bread nobody wants.",
+      "waitingOn": "The baker",
+      "options": [
+        {
+          "title": "Until the baker marks it ready",
+          "consequences": "What the code does today."
+        },
+        {
+          "title": "Until an hour before the slot",
+          "consequences": "Protects the bake list; needs a clock rule and a clear message."
+        }
+      ],
+      "blocks": [
+        {
+          "ref": "api#backlog/waitlist"
+        }
+      ],
+      "evidenceStatus": "documented",
+      "relationships": [
+        {
+          "relation": "affects",
+          "ref": "api#feature/refund-before-ready",
+          "description": "The feature as the code has it today."
+        }
+      ]
+    }
+  ]
+}

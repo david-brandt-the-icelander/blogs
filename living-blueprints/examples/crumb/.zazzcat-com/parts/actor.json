@@ -1,0 +1,169 @@
+{
+  "kind": "actor",
+  "title": "Who uses Crumb",
+  "description": "The two people Crumb is for and the two paid services it calls.",
+  "sources": [
+    {
+      "path": "api/server.js",
+      "symbol": "fetch (/ready, /collect)"
+    },
+    {
+      "path": "api/orders.js",
+      "symbol": "OrderService.markReady"
+    },
+    {
+      "path": "api/orders.js",
+      "symbol": "OrderService.collect"
+    },
+    {
+      "path": "api/payments.js",
+      "symbol": "CardPayments.charge"
+    },
+    {
+      "path": "api/payments.js",
+      "symbol": "CardPayments.refund"
+    },
+    {
+      "path": "web/storefront.js",
+      "symbol": "Storefront.placeOrder"
+    },
+    {
+      "path": "docs/customer-guide.md",
+      "symbol": "Ordering for Saturday"
+    },
+    {
+      "path": "notifier/notifier.js",
+      "symbol": "ReadyNotifier.sendText"
+    }
+  ],
+  "entities": [
+    {
+      "id": "baker",
+      "name": "Baker",
+      "description": "The person in the shop who bakes the orders and hands them over, working from the counter tablet.",
+      "sources": [
+        {
+          "path": "api/server.js",
+          "symbol": "fetch (/ready, /collect)"
+        },
+        {
+          "path": "api/orders.js",
+          "symbol": "OrderService.markReady"
+        },
+        {
+          "path": "api/orders.js",
+          "symbol": "OrderService.collect"
+        }
+      ],
+      "actorKind": "person",
+      "goals": [
+        "To know what to bake, and how many of each, before the morning ([the baker's morning](.#user-journey/bakers-morning)).",
+        "To mark an order ready and collected in one tap each ([mark ready](api#operation/mark-ready), [collect order](api#operation/collect-order); [handing over an order](api#use-case/hand-over))."
+      ],
+      "details": "[`api/server.js`](api/server.js) routes `/ready` and `/collect` to [`OrderService.markReady`](api/orders.js) and `OrderService.collect`; only staff may call them.",
+      "reach": [
+        "A tablet on the counter, signed in with the shop's staff password. Only staff can call the ready and collect routes."
+      ],
+      "notToBeConfusedWith": [
+        "The [customer](.#actor/customer), who can place and cancel an order but never change its readiness."
+      ]
+    },
+    {
+      "id": "card-processor",
+      "name": "Card processor",
+      "description": "The outside payment service that charges and refunds customers' cards for Crumb.",
+      "sources": [
+        {
+          "path": "api/payments.js",
+          "symbol": "CardPayments.charge"
+        },
+        {
+          "path": "api/payments.js",
+          "symbol": "CardPayments.refund"
+        }
+      ],
+      "actorKind": "external-system",
+      "goals": [
+        "To receive one charge per order, safe to repeat, and one refund per refunded order ([the charge request](api#contracts/charge-request))."
+      ],
+      "details": "[`api/payments.js`](api/payments.js): `CardPayments.charge` and `CardPayments.refund` call the processor, idempotent on the order id.",
+      "reach": [
+        "Crumb calls them over HTTPS with the shop's secret key. They never call Crumb."
+      ],
+      "notToBeConfusedWith": [
+        "The [SMS provider](.#actor/sms-provider): both are paid services Crumb calls, for unrelated jobs."
+      ]
+    },
+    {
+      "id": "customer",
+      "name": "Customer",
+      "description": "A person who reserves bread for a pickup slot and pays for it in advance.",
+      "sources": [
+        {
+          "path": "web/storefront.js",
+          "symbol": "Storefront.placeOrder"
+        },
+        {
+          "path": "docs/customer-guide.md",
+          "symbol": "Ordering for Saturday"
+        }
+      ],
+      "actorKind": "person",
+      "goals": [
+        "To reserve Saturday bread without queueing ([placing an order](api#use-case/place-order); [Saturday bread](.#user-journey/saturday-bread)).",
+        "To be told when it is ready, and to get their money back if it never is ([text when ready](notifier#feature/ready-text); [refund until ready](api#feature/refund-before-ready))."
+      ],
+      "details": "[`web/storefront.js`](web/storefront.js): `Storefront.placeOrder` places and pays for an order; the [customer guide](docs/customer-guide.md) (Ordering for Saturday) tells them how.",
+      "reach": [
+        "The storefront in their own browser, on a phone or a laptop. There is no account: an order is known by its number, and by the phone number the customer chose to give."
+      ],
+      "notToBeConfusedWith": [
+        "The [baker](.#actor/baker), who sees the same orders from the other side and is the only one who can mark one ready."
+      ]
+    },
+    {
+      "id": "sms-provider",
+      "name": "SMS provider",
+      "description": "The outside messaging service that delivers Crumb's ready texts.",
+      "sources": [
+        {
+          "path": "notifier/notifier.js",
+          "symbol": "ReadyNotifier.sendText"
+        }
+      ],
+      "actorKind": "external-system",
+      "goals": [
+        "A short text and a phone number, only for customers who gave one ([text when ready](notifier#feature/ready-text))."
+      ],
+      "details": "[`notifier/notifier.js`](notifier/notifier.js): `ReadyNotifier.sendText` posts one text to the provider.",
+      "reach": [
+        "The [notifier](notifier#area) calls them over HTTPS. They never call Crumb."
+      ],
+      "notToBeConfusedWith": [
+        "The [card processor](.#actor/card-processor)."
+      ]
+    }
+  ],
+  "relatedViews": [
+    {
+      "ref": ".#user-journey",
+      "relationship": "The journeys of the customer and the baker."
+    },
+    {
+      "ref": "api#use-case",
+      "relationship": "What the customer and the baker do through the API."
+    },
+    {
+      "ref": "api#operation",
+      "relationship": "The calls they make."
+    },
+    {
+      "ref": "api#feature",
+      "relationship": "The behaviour the customer relies on."
+    },
+    {
+      "ref": "notifier#feature",
+      "relationship": "The text the customer receives through the SMS provider."
+    }
+  ]
+}

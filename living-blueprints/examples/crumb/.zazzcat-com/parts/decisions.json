@@ -1,0 +1,67 @@
+{
+  "kind": "decisions",
+  "title": "Crumb decisions",
+  "description": "Choices about Crumb as a whole: one taken, one waiting on the baker.",
+  "entities": [
+    {
+      "id": "one-database",
+      "title": "One database for orders and slot places",
+      "summary": "Orders and the places taken in a slot live in the same store.",
+      "status": "accepted",
+      "context": "A slot's places and the orders holding them must change together or not at all.",
+      "options": [
+        {
+          "title": "One database, one transaction",
+          "consequences": "Simple and safe; the notifier reads the same store."
+        },
+        {
+          "title": "A separate counter service for places",
+          "consequences": "More to run, and the two can disagree."
+        }
+      ],
+      "decision": "One database, one transaction.",
+      "rationale": "The shop's volume is a few hundred orders a week.",
+      "decidedBy": "Developer",
+      "decidedOn": "2026-10-12",
+      "evidenceStatus": "source-verified",
+      "sources": [
+        {
+          "path": "api/pickup.js",
+          "symbol": "PickupSchedule.reserve"
+        }
+      ]
+    },
+    {
+      "id": "cash-on-collection",
+      "title": "Allow paying at the counter?",
+      "summary": "Whether a customer may skip the card and pay when collecting.",
+      "status": "open",
+      "context": "Some regulars have no card they trust online. Paying at the counter breaks the rule that only paid orders are baked.",
+      "waitingOn": "The baker",
+      "options": [
+        {
+          "title": "Never",
+          "consequences": "Keeps the rule; loses a few regulars."
+        },
+        {
+          "title": "For regulars with five collected orders",
+          "consequences": "Needs a history of collected orders and a way to withdraw the privilege."
+        }
+      ],
+      "blocks": [
+        {
+          "ref": "api#backlog/waitlist",
+          "description": "A waitlisted customer offered a place must pay for it; how depends on this choice."
+        }
+      ],
+      "relationships": [
+        {
+          "relation": "affects",
+          "ref": ".#requirements/paid-before-baked",
+          "description": "Allowing it would break this requirement."
+        }
+      ],
+      "evidenceStatus": "documented"
+    }
+  ]
+}

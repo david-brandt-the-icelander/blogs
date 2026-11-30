@@ -1,0 +1,98 @@
+{
+  "kind": "feature",
+  "title": "Order API features",
+  "description": "Slot capacity, the expiry of unpaid orders and refunds until ready.",
+  "sources": [
+    {
+      "path": "api/pickup.js",
+      "symbol": "PickupSchedule"
+    }
+  ],
+  "entities": [
+    {
+      "id": "slot-capacity",
+      "name": "A slot holds eight orders",
+      "description": "Places are counted in a transaction.",
+      "sources": [
+        {
+          "path": "api/pickup.js",
+          "symbol": "PickupSchedule.reserve"
+        }
+      ],
+      "behavior": "The ninth order for a slot is refused with SlotFullError.",
+      "outcome": "The baker's counter is never swamped.",
+      "constraints": [
+        "Eight places per slot (SLOT_CAPACITY).",
+        "A cancelled or refunded order gives its place back."
+      ],
+      "implementation": [
+        {
+          "path": "api/pickup.js",
+          "symbol": "PickupSchedule.reserve"
+        },
+        {
+          "path": "api/pickup.js",
+          "symbol": "PickupSchedule.release"
+        }
+      ]
+    },
+    {
+      "id": "unpaid-expiry",
+      "name": "Unpaid orders expire",
+      "description": "A sweep cancels orders not paid in ten minutes.",
+      "sources": [
+        {
+          "path": "api/orders.js",
+          "symbol": "OrderService.expireUnpaid"
+        }
+      ],
+      "behavior": "Every five minutes, placed orders older than ten minutes are cancelled and release their place.",
+      "outcome": "Held places do not sit idle behind abandoned carts.",
+      "constraints": [
+        "Runs on a five-minute cron."
+      ],
+      "implementation": [
+        {
+          "path": "api/orders.js",
+          "symbol": "OrderService.expireUnpaid"
+        }
+      ]
+    },
+    {
+      "id": "refund-before-ready",
+      "name": "Refund until ready",
+      "description": "A paid order can be cancelled until the baker marks it ready.",
+      "sources": [
+        {
+          "path": "api/orders.js",
+          "symbol": "OrderService.cancel"
+        }
+      ],
+      "behavior": "A cancel of a paid order refunds the charge and releases the place.",
+      "outcome": "Customers can change their mind without losing money.",
+      "constraints": [
+        "Not after ready."
+      ],
+      "implementation": [
+        {
+          "path": "api/orders.js",
+          "symbol": "OrderService.cancel"
+        },
+        {
+          "path": "api/payments.js",
+          "symbol": "CardPayments.refund"
+        }
+      ]
+    }
+  ],
+  "relatedViews": [
+    {
+      "ref": "api#capability",
+      "relationship": "The capabilities these features belong to."
+    },
+    {
+      "ref": "api#operation",
+      "relationship": "The operations that carry them out."
+    }
+  ]
+}

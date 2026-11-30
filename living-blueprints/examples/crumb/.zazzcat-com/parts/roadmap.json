@@ -1,0 +1,40 @@
+{
+  "kind": "roadmap",
+  "title": "Crumb roadmap",
+  "description": "The two milestones: Saturday works, then regulars.",
+  "entities": [
+    {
+      "id": "m1",
+      "title": "Saturday works",
+      "summary": "Reserve, pay, bake, collect.",
+      "target": "2027-Q1",
+      "goals": [
+        "Order and pay",
+        "Baker's list",
+        "Ready text"
+      ],
+      "status": "in-progress",
+      "items": [
+        {
+          "ref": "notifier#backlog/ready-text-retry"
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "title": "Regulars",
+      "summary": "Standing orders and a waitlist.",
+      "target": "2027-Q3",
+      "goals": [
+        "Waitlist for full slots",
+        "Standing weekly order"
+      ],
+      "status": "planned",
+      "items": [
+        {
+          "ref": "api#backlog/waitlist"
+        }
+      ]
+    }
+  ]
+}

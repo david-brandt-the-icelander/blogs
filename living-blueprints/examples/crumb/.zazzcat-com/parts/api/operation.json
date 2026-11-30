@@ -1,0 +1,159 @@
+{
+  "kind": "operation",
+  "title": "Order API operations",
+  "description": "The six HTTP routes of the order API, who may call them and how they fail.",
+  "sources": [
+    {
+      "path": "api/server.js",
+      "symbol": "fetch"
+    }
+  ],
+  "entities": [
+    {
+      "id": "create-order",
+      "name": "Create order",
+      "description": "Starts an order and takes a slot place.",
+      "sources": [
+        {
+          "path": "api/orders.js",
+          "symbol": "OrderService.create"
+        }
+      ],
+      "entrypoint": {
+        "path": "api/orders.js",
+        "symbol": "OrderService.create"
+      },
+      "action": "command",
+      "transport": "POST /api/orders",
+      "authorization": "Anyone.",
+      "result": "201 with the order's id.",
+      "failures": [
+        "409 when the slot is full.",
+        "410 after the cutoff."
+      ]
+    },
+    {
+      "id": "list-slots",
+      "name": "List slots",
+      "description": "Slots with room left on a day.",
+      "sources": [
+        {
+          "path": "api/orders.js",
+          "symbol": "OrderService.slots"
+        }
+      ],
+      "entrypoint": {
+        "path": "api/orders.js",
+        "symbol": "OrderService.slots"
+      },
+      "action": "query",
+      "transport": "GET /api/slots?day=",
+      "authorization": "Anyone.",
+      "result": "200 with the slots and the places left.",
+      "failures": [
+        "410 after the cutoff."
+      ]
+    },
+    {
+      "id": "pay-order",
+      "name": "Pay order",
+      "description": "Charges the card.",
+      "sources": [
+        {
+          "path": "api/orders.js",
+          "symbol": "OrderService.pay"
+        }
+      ],
+      "entrypoint": {
+        "path": "api/orders.js",
+        "symbol": "OrderService.pay"
+      },
+      "action": "command",
+      "transport": "POST /api/orders/:id/pay",
+      "authorization": "Anyone holding the order's id.",
+      "result": "200; the order is paid.",
+      "failures": [
+        "402 when the card is declined.",
+        "409 when the order is no longer placed."
+      ]
+    },
+    {
+      "id": "mark-ready",
+      "name": "Mark ready",
+      "description": "The baker has the order at the counter.",
+      "sources": [
+        {
+          "path": "api/orders.js",
+          "symbol": "OrderService.markReady"
+        }
+      ],
+      "entrypoint": {
+        "path": "api/orders.js",
+        "symbol": "OrderService.markReady"
+      },
+      "action": "command",
+      "transport": "POST /api/orders/:id/ready",
+      "authorization": "Signed-in staff.",
+      "result": "200; the ready event is sent.",
+      "failures": [
+        "401 when not signed in.",
+        "409 when the order is not paid."
+      ]
+    },
+    {
+      "id": "collect-order",
+      "name": "Collect order",
+      "description": "The customer has the bread.",
+      "sources": [
+        {
+          "path": "api/orders.js",
+          "symbol": "OrderService.collect"
+        }
+      ],
+      "entrypoint": {
+        "path": "api/orders.js",
+        "symbol": "OrderService.collect"
+      },
+      "action": "command",
+      "transport": "POST /api/orders/:id/collect",
+      "authorization": "Signed-in staff.",
+      "result": "200; the order is closed.",
+      "failures": [
+        "401 when not signed in.",
+        "409 when the order is not ready."
+      ]
+    },
+    {
+      "id": "cancel-order",
+      "name": "Cancel order",
+      "description": "Cancels, and refunds if paid.",
+      "sources": [
+        {
+          "path": "api/orders.js",
+          "symbol": "OrderService.cancel"
+        }
+      ],
+      "entrypoint": {
+        "path": "api/orders.js",
+        "symbol": "OrderService.cancel"
+      },
+      "action": "command",
+      "transport": "POST /api/orders/:id/cancel",
+      "authorization": "Anyone holding the order's id.",
+      "result": "200; the place is released.",
+      "failures": [
+        "409 when the order is ready or collected."
+      ]
+    }
+  ],
+  "relatedViews": [
+    {
+      "ref": "api#use-case",
+      "relationship": "The use cases that call these operations."
+    },
+    {
+      "ref": "api#capability",
+      "relationship": "The capabilities these operations carry out."
+    }
+  ]
+}

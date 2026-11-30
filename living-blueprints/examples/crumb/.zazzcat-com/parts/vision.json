@@ -1,0 +1,34 @@
+{
+  "kind": "vision",
+  "title": "Why Crumb exists",
+  "description": "Why the bakery wants pre-orders, and how it will know they work.",
+  "entities": [
+    {
+      "id": "vision",
+      "title": "Nobody queues for Saturday bread",
+      "summary": "A neighbourhood bakery sells out by nine; regulars can reserve bread and walk in to it.",
+      "problem": "The Saturday queue is out of the door by seven, and the loaves run out before the last customer reaches the counter.",
+      "audience": [
+        "Regulars who want a reserved loaf",
+        "The baker, who wants to know what to bake"
+      ],
+      "outcome": "Every loaf is baked for someone who has paid for it, and nobody waits more than a minute at the counter.",
+      "nonGoals": [
+        "Delivery",
+        "Selling anything but bread and pastries",
+        "Loyalty points"
+      ],
+      "successMeasures": [
+        "Saturday sell-out time moves from 9:00 to the end of the day",
+        "Fewer than 5% of reserved orders are left uncollected"
+      ],
+      "shutDownWhen": "The bakery moves to a point-of-sale system that takes pre-orders itself",
+      "evidenceStatus": "documented",
+      "origin": {
+        "kind": "document",
+        "by": "The baker",
+        "reference": "Kick-off notes"
+      }
+    }
+  ]
+}

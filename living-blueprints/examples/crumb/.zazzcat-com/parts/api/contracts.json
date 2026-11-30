@@ -1,0 +1,51 @@
+{
+  "kind": "contracts",
+  "title": "Order API contracts",
+  "description": "The ready event the notifier depends on, and the charge request the card processor receives.",
+  "entities": [
+    {
+      "id": "ready-event",
+      "title": "Ready event",
+      "summary": "Sent once when the baker marks an order ready.",
+      "contractType": "message",
+      "consumers": [
+        "Ready notifier (notifier)"
+      ],
+      "guarantees": [
+        "At least once per ready order",
+        "Carries only the order id"
+      ],
+      "compatibility": "Fields are added, never renamed or removed.",
+      "sources": [
+        {
+          "path": "api/orders.js",
+          "symbol": "OrderService.markReady"
+        },
+        {
+          "path": "notifier/notifier.js",
+          "symbol": "ReadyNotifier.onReady"
+        }
+      ]
+    },
+    {
+      "id": "charge-request",
+      "title": "Charge request",
+      "summary": "The one request Crumb makes to the card processor per order.",
+      "contractType": "api",
+      "consumers": [
+        "Card processor"
+      ],
+      "guarantees": [
+        "Idempotent on the order id",
+        "Never carries a card number; only the processor's token"
+      ],
+      "compatibility": "Pinned to the processor's current API version.",
+      "sources": [
+        {
+          "path": "api/payments.js",
+          "symbol": "CardPayments.charge"
+        }
+      ]
+    }
+  ]
+}

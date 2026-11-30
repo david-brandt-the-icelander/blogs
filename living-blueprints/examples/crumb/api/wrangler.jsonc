@@ -3,5 +3,6 @@
   "name": "crumb-api",
   "main": "server.js",
   "d1_databases": [{ "binding": "ORDERS", "database_name": "crumb-orders" }],
+  "services": [{ "binding": "NOTIFIER", "service": "crumb-notifier" }],
   "triggers": { "crons": ["*/5 * * * *"] }
 }

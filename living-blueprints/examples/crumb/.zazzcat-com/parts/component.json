@@ -1,0 +1,102 @@
+{
+  "kind": "component",
+  "title": "Crumb: its parts",
+  "description": "The storefront, the order API and the notifier, and the outside services they rely on.",
+  "sources": [
+    {
+      "path": "README.md",
+      "symbol": "Crumb"
+    },
+    {
+      "path": "web/storefront.js",
+      "symbol": "Storefront"
+    },
+    {
+      "path": "api/server.js",
+      "symbol": "fetch"
+    },
+    {
+      "path": "notifier/notifier.js",
+      "symbol": "ReadyNotifier"
+    }
+  ],
+  "components": [
+    {
+      "id": "storefront",
+      "name": "Storefront",
+      "responsibility": "What the customer sees: loaves, pickup slots and the card form.",
+      "area": "web"
+    },
+    {
+      "id": "api",
+      "name": "Order API",
+      "responsibility": "Takes orders, keeps the pickup schedule and charges cards.",
+      "area": "api",
+      "diagram": "api#component"
+    },
+    {
+      "id": "notifier",
+      "name": "Ready notifier",
+      "responsibility": "Texts a customer when the baker marks their order ready.",
+      "area": "notifier"
+    },
+    {
+      "id": "orders-db",
+      "name": "Orders database",
+      "responsibility": "Holds every order and the places taken in each slot.",
+      "external": true
+    },
+    {
+      "id": "card-processor",
+      "name": "Card processor",
+      "responsibility": "Charges and refunds cards.",
+      "external": true,
+      "actor": ".#actor/card-processor"
+    },
+    {
+      "id": "sms-provider",
+      "name": "SMS provider",
+      "responsibility": "Delivers text messages.",
+      "external": true,
+      "actor": ".#actor/sms-provider"
+    }
+  ],
+  "relationships": [
+    {
+      "from": "storefront",
+      "to": "api",
+      "kind": "depends-on",
+      "description": "Lists slots, places and pays for orders over HTTPS."
+    },
+    {
+      "from": "api",
+      "to": "orders-db",
+      "kind": "depends-on",
+      "description": "Reads and writes orders and slot places."
+    },
+    {
+      "from": "api",
+      "to": "card-processor",
+      "kind": "depends-on",
+      "description": "Charges at payment, refunds on cancel."
+    },
+    {
+      "from": "api",
+      "to": "notifier",
+      "kind": "depends-on",
+      "description": "Sends a ready event when the baker marks an order ready."
+    },
+    {
+      "from": "notifier",
+      "to": "orders-db",
+      "kind": "depends-on",
+      "description": "Looks up the order's phone number."
+    },
+    {
+      "from": "notifier",
+      "to": "sms-provider",
+      "kind": "depends-on",
+      "description": "Hands over the text to deliver."
+    }
+  ]
+}
