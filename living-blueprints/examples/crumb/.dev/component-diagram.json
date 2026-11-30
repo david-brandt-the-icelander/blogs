@@ -1,0 +1,90 @@
+{
+  "$schema": "https://raw.githubusercontent.com/david-brandt-the-icelander/human-assisted-software-development/main/Agents/Skills/describe-component-diagram/schema.json",
+  "kind": "component",
+  "title": "Crumb",
+  "folder": "living-blueprints/examples/crumb",
+  "description": "Fictional example of Crumb, a made-up bakery pre-order app; not a description of any real system.",
+  "sources": [
+    {
+      "path": "living-blueprints/examples/crumb/README.md",
+      "symbol": "Crumb"
+    }
+  ],
+  "components": [
+    {
+      "id": "storefront",
+      "name": "Storefront",
+      "responsibility": "What the customer sees: loaves, pickup slots and the card form.",
+      "folder": "living-blueprints/examples/crumb/web"
+    },
+    {
+      "id": "api",
+      "name": "Order API",
+      "responsibility": "Takes orders, keeps the pickup schedule and charges cards.",
+      "folder": "living-blueprints/examples/crumb/api",
+      "diagram": "living-blueprints/examples/crumb/api/.dev/component-diagram.json"
+    },
+    {
+      "id": "notifier",
+      "name": "Ready notifier",
+      "responsibility": "Texts a customer when the baker marks their order ready.",
+      "folder": "living-blueprints/examples/crumb/notifier"
+    },
+    {
+      "id": "orders-db",
+      "name": "Orders database",
+      "responsibility": "Holds every order and the places taken in each slot.",
+      "external": true
+    },
+    {
+      "id": "card-processor",
+      "name": "Card processor",
+      "responsibility": "Charges and refunds cards.",
+      "external": true
+    },
+    {
+      "id": "sms-provider",
+      "name": "SMS provider",
+      "responsibility": "Delivers text messages.",
+      "external": true
+    }
+  ],
+  "relationships": [
+    {
+      "from": "storefront",
+      "to": "api",
+      "kind": "depends-on",
+      "description": "Lists slots, places and pays for orders over HTTPS."
+    },
+    {
+      "from": "api",
+      "to": "orders-db",
+      "kind": "depends-on",
+      "description": "Reads and writes orders and slot places."
+    },
+    {
+      "from": "api",
+      "to": "card-processor",
+      "kind": "depends-on",
+      "description": "Charges at payment, refunds on cancel."
+    },
+    {
+      "from": "api",
+      "to": "notifier",
+      "kind": "depends-on",
+      "description": "Sends a ready event when the baker marks an order ready."
+    },
+    {
+      "from": "notifier",
+      "to": "orders-db",
+      "kind": "depends-on",
+      "description": "Looks up the order's phone number."
+    },
+    {
+      "from": "notifier",
+      "to": "sms-provider",
+      "kind": "depends-on",
+      "description": "Hands over the text to deliver."
+    }
+  ]
+}

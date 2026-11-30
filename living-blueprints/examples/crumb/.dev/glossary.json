@@ -1,0 +1,34 @@
+{
+  "$schema": "https://raw.githubusercontent.com/david-brandt-the-icelander/human-assisted-software-development/main/Agents/Knowledge/schemas/glossary.schema.json",
+  "kind": "glossary",
+  "schemaVersion": 1,
+  "title": "Crumb glossary",
+  "folder": "living-blueprints/examples/crumb",
+  "description": "Fictional example of Crumb, a made-up bakery pre-order app; not a description of any real system.",
+  "entities": [
+    {
+      "id": "slot",
+      "title": "Slot",
+      "summary": "A fifteen-minute pickup window that holds at most eight orders.",
+      "notToBeConfusedWith": [
+        "Cutoff: the evening before, after which a day's slots close"
+      ]
+    },
+    {
+      "id": "cutoff",
+      "title": "Cutoff",
+      "summary": "20:00 on the evening before a pickup day, after which its slots stop taking orders.",
+      "notToBeConfusedWith": [
+        "Slot: one pickup window"
+      ]
+    },
+    {
+      "id": "ready",
+      "title": "Ready",
+      "summary": "The baker has the order at the counter; the customer is texted.",
+      "notToBeConfusedWith": [
+        "Paid: the card has been charged, the loaves are not yet baked"
+      ]
+    }
+  ]
+}

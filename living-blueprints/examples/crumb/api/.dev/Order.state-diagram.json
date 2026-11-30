@@ -1,0 +1,88 @@
+{
+  "$schema": "https://raw.githubusercontent.com/david-brandt-the-icelander/human-assisted-software-development/main/Agents/Skills/describe-state-diagram/schema.json",
+  "kind": "state",
+  "title": "Order state diagram",
+  "folder": "living-blueprints/examples/crumb/api",
+  "description": "Fictional example of Crumb, a made-up bakery pre-order app; not a description of any real system.",
+  "sources": [
+    {
+      "path": "living-blueprints/examples/crumb/api/orders.js",
+      "symbol": "Order"
+    }
+  ],
+  "machine": "api.Order",
+  "initialState": "placed",
+  "states": [
+    {
+      "id": "placed",
+      "description": "The order exists and holds a slot place; no money has moved."
+    },
+    {
+      "id": "paid",
+      "description": "The card was charged. The order is on the baker's list."
+    },
+    {
+      "id": "ready",
+      "description": "The baker has the order at the counter and the customer was told."
+    },
+    {
+      "id": "collected",
+      "description": "The customer has the bread. Nothing more happens.",
+      "terminal": true
+    },
+    {
+      "id": "cancelled",
+      "description": "Never paid, or cancelled before paying; its slot place was released.",
+      "terminal": true
+    },
+    {
+      "id": "refunded",
+      "description": "Paid, then cancelled before ready; the money went back.",
+      "terminal": true
+    }
+  ],
+  "transitions": [
+    {
+      "from": "placed",
+      "to": "placed",
+      "trigger": "choosePickupSlot(slot)",
+      "guard": "The new slot has a place and is before its cutoff",
+      "action": "Release the old place and take the new one."
+    },
+    {
+      "from": "placed",
+      "to": "paid",
+      "trigger": "pay()",
+      "guard": "The charge succeeded",
+      "action": "Record the charge."
+    },
+    {
+      "from": "placed",
+      "to": "cancelled",
+      "trigger": "cancel()",
+      "guard": "The customer cancelled, or ten minutes passed",
+      "action": "Release the slot place."
+    },
+    {
+      "from": "paid",
+      "to": "ready",
+      "trigger": "markReady()",
+      "guard": "Staff only",
+      "action": "Emit the ready event."
+    },
+    {
+      "from": "paid",
+      "to": "refunded",
+      "trigger": "refund()",
+      "guard": "Before ready",
+      "action": "Refund the charge and release the slot place."
+    },
+    {
+      "from": "ready",
+      "to": "collected",
+      "trigger": "collect()",
+      "guard": "Staff only",
+      "action": "Close the order."
+    }
+  ]
+}

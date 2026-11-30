@@ -1,0 +1,7 @@
+{
+  // Fictional example.
+  "name": "crumb-api",
+  "main": "server.js",
+  "d1_databases": [{ "binding": "ORDERS", "database_name": "crumb-orders" }],
+  "triggers": { "crons": ["*/5 * * * *"] }
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://raw.githubusercontent.com/david-brandt-the-icelander/human-assisted-software-development/main/Agents/Knowledge/schemas/contracts.schema.json",
+  "kind": "contracts",
+  "schemaVersion": 1,
+  "title": "Order API contracts",
+  "folder": "living-blueprints/examples/crumb/api",
+  "description": "Fictional example of Crumb, a made-up bakery pre-order app; not a description of any real system.",
+  "entities": [
+    {
+      "id": "ready-event",
+      "title": "Ready event",
+      "summary": "Sent once when the baker marks an order ready.",
+      "contractType": "message",
+      "consumers": [
+        "Ready notifier"
+      ],
+      "guarantees": [
+        "At least once per ready order",
+        "Carries only the order id"
+      ],
+      "compatibility": "Fields are added, never renamed or removed."
+    },
+    {
+      "id": "charge-request",
+      "title": "Charge request",
+      "summary": "The one request Crumb makes to the card processor per order.",
+      "contractType": "api",
+      "consumers": [
+        "Card processor"
+      ],
+      "guarantees": [
+        "Idempotent on the order id",
+        "Never carries a card number; only the processor's token"
+      ],
+      "compatibility": "Pinned to the processor's current API version."
+    }
+  ]
+}
