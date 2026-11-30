@@ -1,0 +1,27 @@
+{
+  "$schema": "https://raw.githubusercontent.com/david-brandt-the-icelander/human-assisted-software-development/main/Agents/Knowledge/schemas/folder.schema.json",
+  "kind": "folder",
+  "schemaVersion": 1,
+  "title": "Crumb",
+  "folder": "living-blueprints/examples/crumb",
+  "description": "Fictional example of Crumb, a made-up bakery pre-order app; not a description of any real system.",
+  "entities": [
+    {
+      "id": "folder",
+      "title": "Crumb",
+      "summary": "A bakery's pre-order system: storefront, order API and ready notifier.",
+      "purpose": "Lets regulars reserve and pay for bread, tells the baker what to bake and tells customers when it is ready.",
+      "boundaries": [
+        "Does not run the till; walk-in sales stay on the shop's register",
+        "Does not deliver"
+      ],
+      "evidenceStatus": "documented",
+      "sources": [
+        {
+          "path": "living-blueprints/examples/crumb/README.md",
+          "symbol": "Crumb"
+        }
+      ]
+    }
+  ]
+}

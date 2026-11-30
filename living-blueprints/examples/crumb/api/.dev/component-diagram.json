@@ -1,0 +1,83 @@
+{
+  "$schema": "https://raw.githubusercontent.com/david-brandt-the-icelander/human-assisted-software-development/main/Agents/Skills/describe-component-diagram/schema.json",
+  "kind": "component",
+  "title": "Crumb order API",
+  "folder": "living-blueprints/examples/crumb/api",
+  "description": "Fictional example of Crumb, a made-up bakery pre-order app; not a description of any real system.",
+  "sources": [
+    {
+      "path": "living-blueprints/examples/crumb/api/server.js",
+      "symbol": "fetch"
+    }
+  ],
+  "components": [
+    {
+      "id": "router",
+      "name": "Router (server.js)",
+      "responsibility": "Maps each request to an order operation.",
+      "folder": "living-blueprints/examples/crumb/api"
+    },
+    {
+      "id": "orders",
+      "name": "Orders (orders.js)",
+      "responsibility": "The order's life and the service that moves it along.",
+      "folder": "living-blueprints/examples/crumb/api"
+    },
+    {
+      "id": "pickup",
+      "name": "Pickup schedule (pickup.js)",
+      "responsibility": "Which slots exist, their capacity and the cutoff.",
+      "folder": "living-blueprints/examples/crumb/api"
+    },
+    {
+      "id": "payments",
+      "name": "Payments (payments.js)",
+      "responsibility": "The one door to the card processor.",
+      "folder": "living-blueprints/examples/crumb/api"
+    },
+    {
+      "id": "orders-db",
+      "name": "Orders database",
+      "responsibility": "Holds orders and slot places.",
+      "external": true
+    },
+    {
+      "id": "card-processor",
+      "name": "Card processor",
+      "responsibility": "Charges and refunds cards.",
+      "external": true
+    }
+  ],
+  "relationships": [
+    {
+      "from": "router",
+      "to": "orders",
+      "kind": "depends-on",
+      "description": "Hands every order request to the service."
+    },
+    {
+      "from": "orders",
+      "to": "pickup",
+      "kind": "depends-on",
+      "description": "Reserves and releases places."
+    },
+    {
+      "from": "orders",
+      "to": "payments",
+      "kind": "depends-on",
+      "description": "Charges and refunds."
+    },
+    {
+      "from": "pickup",
+      "to": "orders-db",
+      "kind": "depends-on",
+      "description": "Counts places inside a transaction."
+    },
+    {
+      "from": "payments",
+      "to": "card-processor",
+      "kind": "depends-on",
+      "description": "Calls its HTTPS API."
+    }
+  ]
+}

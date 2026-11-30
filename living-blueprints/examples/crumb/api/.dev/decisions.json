@@ -1,0 +1,34 @@
+{
+  "$schema": "https://raw.githubusercontent.com/david-brandt-the-icelander/human-assisted-software-development/main/Agents/Knowledge/schemas/decisions.schema.json",
+  "kind": "decisions",
+  "schemaVersion": 1,
+  "title": "Order API decisions",
+  "folder": "living-blueprints/examples/crumb/api",
+  "description": "Fictional example of Crumb, a made-up bakery pre-order app; not a description of any real system.",
+  "entities": [
+    {
+      "id": "refund-window",
+      "title": "How long may a paid order be cancelled?",
+      "summary": "Until ready, or until an hour before its slot.",
+      "status": "open",
+      "context": "A customer who cancels five minutes before their slot leaves the baker with bread nobody wants.",
+      "waitingOn": "The baker",
+      "options": [
+        {
+          "title": "Until the baker marks it ready",
+          "consequences": "What the code does today."
+        },
+        {
+          "title": "Until an hour before the slot",
+          "consequences": "Protects the bake list; needs a clock rule and a clear message."
+        }
+      ],
+      "blocks": [
+        {
+          "path": "living-blueprints/examples/crumb/api/.dev/backlog.json",
+          "entityId": "waitlist"
+        }
+      ]
+    }
+  ]
+}

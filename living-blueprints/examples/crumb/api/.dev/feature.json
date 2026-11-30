@@ -1,0 +1,120 @@
+{
+  "$schema": "https://raw.githubusercontent.com/david-brandt-the-icelander/human-assisted-software-development/main/Agents/Skills/describe-feature/schema.json",
+  "kind": "feature",
+  "title": "Crumb order API features",
+  "folder": "living-blueprints/examples/crumb/api",
+  "description": "Fictional example of Crumb, a made-up bakery pre-order app; not a description of any real system.",
+  "sources": [
+    {
+      "path": "living-blueprints/examples/crumb/api/pickup.js",
+      "symbol": "PickupSchedule"
+    }
+  ],
+  "entities": [
+    {
+      "id": "slot-capacity",
+      "name": "A slot holds eight orders",
+      "description": "Places are counted in a transaction.",
+      "sources": [
+        {
+          "path": "living-blueprints/examples/crumb/api/pickup.js",
+          "symbol": "PickupSchedule.reserve"
+        }
+      ],
+      "behavior": "The ninth order for a slot is refused with SlotFullError.",
+      "outcome": "The baker's counter is never swamped.",
+      "constraints": [
+        "Eight places per slot (SLOT_CAPACITY).",
+        "A cancelled or refunded order gives its place back."
+      ],
+      "implementation": [
+        {
+          "path": "living-blueprints/examples/crumb/api/pickup.js",
+          "symbol": "PickupSchedule.reserve"
+        },
+        {
+          "path": "living-blueprints/examples/crumb/api/pickup.js",
+          "symbol": "PickupSchedule.release"
+        }
+      ]
+    },
+    {
+      "id": "unpaid-expiry",
+      "name": "Unpaid orders expire",
+      "description": "A sweep cancels orders not paid in ten minutes.",
+      "sources": [
+        {
+          "path": "living-blueprints/examples/crumb/api/orders.js",
+          "symbol": "OrderService.expireUnpaid"
+        }
+      ],
+      "behavior": "Every five minutes, placed orders older than ten minutes are cancelled and release their place.",
+      "outcome": "Held places do not sit idle behind abandoned carts.",
+      "constraints": [
+        "Runs on a five-minute cron."
+      ],
+      "implementation": [
+        {
+          "path": "living-blueprints/examples/crumb/api/orders.js",
+          "symbol": "OrderService.expireUnpaid"
+        }
+      ]
+    },
+    {
+      "id": "refund-before-ready",
+      "name": "Refund until ready",
+      "description": "A paid order can be cancelled until the baker marks it ready.",
+      "sources": [
+        {
+          "path": "living-blueprints/examples/crumb/api/orders.js",
+          "symbol": "OrderService.cancel"
+        }
+      ],
+      "behavior": "A cancel of a paid order refunds the charge and releases the place.",
+      "outcome": "Customers can change their mind without losing money.",
+      "constraints": [
+        "Not after ready."
+      ],
+      "implementation": [
+        {
+          "path": "living-blueprints/examples/crumb/api/orders.js",
+          "symbol": "OrderService.cancel"
+        },
+        {
+          "path": "living-blueprints/examples/crumb/api/payments.js",
+          "symbol": "CardPayments.refund"
+        }
+      ]
+    },
+    {
+      "id": "ready-text",
+      "name": "Text when ready",
+      "description": "The customer is texted once.",
+      "sources": [
+        {
+          "path": "living-blueprints/examples/crumb/notifier/notifier.js",
+          "symbol": "ReadyNotifier.onReady"
+        }
+      ],
+      "behavior": "One text per ready order, only if a phone number was given.",
+      "outcome": "Customers arrive when the bread is warm.",
+      "constraints": [
+        "No number, no text."
+      ],
+      "implementation": [
+        {
+          "path": "living-blueprints/examples/crumb/notifier/notifier.js",
+          "symbol": "ReadyNotifier.onReady"
+        }
+      ]
+    }
+  ],
+  "relatedViews": [
+    {
+      "kind": "capability",
+      "folder": "living-blueprints/examples/crumb/api",
+      "path": "living-blueprints/examples/crumb/api/.dev/capability.json",
+      "relationship": "The capabilities these features belong to."
+    }
+  ]
+}

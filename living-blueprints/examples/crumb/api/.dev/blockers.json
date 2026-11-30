@@ -1,0 +1,26 @@
+{
+  "$schema": "https://raw.githubusercontent.com/david-brandt-the-icelander/human-assisted-software-development/main/Agents/Knowledge/schemas/blockers.schema.json",
+  "kind": "blockers",
+  "schemaVersion": 1,
+  "title": "Order API blockers",
+  "folder": "living-blueprints/examples/crumb/api",
+  "description": "Fictional example of Crumb, a made-up bakery pre-order app; not a description of any real system.",
+  "entities": [
+    {
+      "id": "sms-sender-registration",
+      "title": "SMS sender name not registered",
+      "summary": "The provider blocks texts from an unregistered sender name.",
+      "status": "active",
+      "blocked": [
+        {
+          "path": "living-blueprints/examples/crumb/api/.dev/backlog.json",
+          "entityId": "ready-text-retry"
+        }
+      ],
+      "cause": "Registration takes the provider ten working days and needs the shop owner's papers.",
+      "unblockWhen": "The provider confirms the registration.",
+      "canUnblock": "The shop owner",
+      "since": "2026-11-18"
+    }
+  ]
+}

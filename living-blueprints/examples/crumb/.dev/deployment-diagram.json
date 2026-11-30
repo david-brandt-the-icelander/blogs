@@ -1,0 +1,157 @@
+{
+  "$schema": "https://raw.githubusercontent.com/david-brandt-the-icelander/human-assisted-software-development/main/Agents/Skills/describe-deployment-diagram/schema.json",
+  "kind": "deployment",
+  "title": "Crumb deployment",
+  "folder": "living-blueprints/examples/crumb",
+  "description": "Fictional example of Crumb, a made-up bakery pre-order app; not a description of any real system.",
+  "sources": [
+    {
+      "path": "living-blueprints/examples/crumb/api/wrangler.jsonc",
+      "symbol": "crumb-api"
+    },
+    {
+      "path": "living-blueprints/examples/crumb/notifier/wrangler.jsonc",
+      "symbol": "crumb-notifier"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "customer-browser",
+      "name": "Customer's browser",
+      "kind": "client",
+      "description": "A phone or laptop running the storefront.",
+      "actor": "living-blueprints/examples/crumb/Actors/customer.md"
+    },
+    {
+      "id": "baker-tablet",
+      "name": "Baker's tablet",
+      "kind": "client",
+      "description": "The counter tablet where the baker marks orders ready and collected.",
+      "actor": "living-blueprints/examples/crumb/Actors/baker.md"
+    },
+    {
+      "id": "edge",
+      "name": "Edge platform",
+      "kind": "host",
+      "description": "The serverless host that runs both Workers and the database."
+    },
+    {
+      "id": "api-worker",
+      "name": "API Worker",
+      "kind": "process",
+      "description": "Answers requests and runs the every-five-minutes sweep of unpaid orders."
+    },
+    {
+      "id": "notifier-worker",
+      "name": "Notifier Worker",
+      "kind": "process",
+      "description": "Reacts to ready events by texting the customer."
+    },
+    {
+      "id": "orders-db",
+      "name": "Orders database",
+      "kind": "database",
+      "description": "The relational store of orders and slot places."
+    },
+    {
+      "id": "card-processor",
+      "name": "Card processor",
+      "kind": "external-service",
+      "description": "Charges and refunds cards.",
+      "actor": "living-blueprints/examples/crumb/Actors/card-processor.md"
+    },
+    {
+      "id": "sms-provider",
+      "name": "SMS provider",
+      "kind": "external-service",
+      "description": "Delivers text messages.",
+      "condition": "the customer gave a phone number",
+      "actor": "living-blueprints/examples/crumb/Actors/sms-provider.md"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "storefront",
+      "name": "Storefront bundle",
+      "source": "living-blueprints/examples/crumb/web/storefront.js",
+      "deployedTo": "customer-browser",
+      "description": "Loaded from the API Worker and run in the customer's browser."
+    },
+    {
+      "id": "api",
+      "name": "crumb-api",
+      "source": "living-blueprints/examples/crumb/api/wrangler.jsonc",
+      "deployedTo": "api-worker",
+      "description": "The order API, with a cron trigger every five minutes."
+    },
+    {
+      "id": "notifier",
+      "name": "crumb-notifier",
+      "source": "living-blueprints/examples/crumb/notifier/wrangler.jsonc",
+      "deployedTo": "notifier-worker",
+      "description": "The ready notifier."
+    }
+  ],
+  "relationships": [
+    {
+      "from": "edge",
+      "to": "api-worker",
+      "kind": "hosts",
+      "description": "Runs it."
+    },
+    {
+      "from": "edge",
+      "to": "notifier-worker",
+      "kind": "hosts",
+      "description": "Runs it."
+    },
+    {
+      "from": "edge",
+      "to": "orders-db",
+      "kind": "hosts",
+      "description": "Provides it."
+    },
+    {
+      "from": "customer-browser",
+      "to": "api-worker",
+      "kind": "connects-to",
+      "description": "Orders over HTTPS."
+    },
+    {
+      "from": "baker-tablet",
+      "to": "api-worker",
+      "kind": "connects-to",
+      "description": "Marks orders ready and collected over HTTPS, signed in as staff."
+    },
+    {
+      "from": "api-worker",
+      "to": "orders-db",
+      "kind": "connects-to",
+      "description": "Reads and writes orders."
+    },
+    {
+      "from": "api-worker",
+      "to": "card-processor",
+      "kind": "connects-to",
+      "description": "Charges and refunds over HTTPS."
+    },
+    {
+      "from": "api-worker",
+      "to": "notifier-worker",
+      "kind": "routes",
+      "description": "Forwards each ready event."
+    },
+    {
+      "from": "notifier-worker",
+      "to": "orders-db",
+      "kind": "connects-to",
+      "description": "Reads the phone number."
+    },
+    {
+      "from": "notifier-worker",
+      "to": "sms-provider",
+      "kind": "connects-to",
+      "description": "Sends the text."
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "$schema": "https://raw.githubusercontent.com/david-brandt-the-icelander/human-assisted-software-development/main/Agents/Skills/describe-use-case/schema.json",
+  "kind": "use-case",
+  "title": "Crumb order use cases",
+  "folder": "living-blueprints/examples/crumb/api",
+  "description": "Fictional example of Crumb, a made-up bakery pre-order app; not a description of any real system.",
+  "sources": [
+    {
+      "path": "living-blueprints/examples/crumb/api/orders.js",
+      "symbol": "OrderService"
+    }
+  ],
+  "entities": [
+    {
+      "id": "place-order",
+      "name": "Place and pay for an order",
+      "description": "A customer reserves a slot and pays for their loaves.",
+      "sources": [
+        {
+          "path": "living-blueprints/examples/crumb/api/orders.js",
+          "symbol": "OrderService.create"
+        }
+      ],
+      "actor": "living-blueprints/examples/crumb/Customer",
+      "goal": "A paid order holding a slot.",
+      "preconditions": [
+        "The slot's day has not passed its cutoff."
+      ],
+      "postconditions": [
+        "The order is paid and holds one place in its slot."
+      ],
+      "flow": [
+        {
+          "id": "choose",
+          "actor": "living-blueprints/examples/crumb/Customer",
+          "action": "Picks loaves and a pickup slot.",
+          "sources": [
+            {
+              "path": "living-blueprints/examples/crumb/web/storefront.js",
+              "symbol": "Storefront.placeOrder"
+            }
+          ],
+          "participantKind": "actor",
+          "actorDocument": "living-blueprints/examples/crumb/Actors/customer.md"
+        },
+        {
+          "id": "reserve",
+          "actor": "living-blueprints/examples/crumb/Order API",
+          "action": "Creates the order and takes one place in the slot.",
+          "sources": [
+            {
+              "path": "living-blueprints/examples/crumb/api/pickup.js",
+              "symbol": "PickupSchedule.reserve"
+            }
+          ],
+          "participantKind": "system"
+        },
+        {
+          "id": "charge",
+          "actor": "living-blueprints/examples/crumb/Card processor",
+          "action": "Charges the card once for the order.",
+          "sources": [
+            {
+              "path": "living-blueprints/examples/crumb/api/payments.js",
+              "symbol": "CardPayments.charge"
+            }
+          ],
+          "participantKind": "actor",
+          "actorDocument": "living-blueprints/examples/crumb/Actors/card-processor.md"
+        },
+        {
+          "id": "confirm",
+          "actor": "living-blueprints/examples/crumb/Order API",
+          "action": "Marks the order paid and puts it on the baker's list.",
+          "sources": [
+            {
+              "path": "living-blueprints/examples/crumb/api/orders.js",
+              "symbol": "OrderService.pay"
+            }
+          ],
+          "participantKind": "system"
+        }
+      ],
+      "alternatives": [
+        {
+          "atStep": "reserve",
+          "condition": "The slot already holds eight orders.",
+          "outcome": "The customer is told to pick another slot.",
+          "sources": [
+            {
+              "path": "living-blueprints/examples/crumb/api/pickup.js",
+              "symbol": "PickupSchedule.reserve"
+            }
+          ]
+        },
+        {
+          "atStep": "charge",
+          "condition": "The card is declined, or ten minutes pass.",
+          "outcome": "The order is cancelled and its slot place released.",
+          "sources": [
+            {
+              "path": "living-blueprints/examples/crumb/api/orders.js",
+              "symbol": "OrderService.expireUnpaid"
+            }
+          ]
+        }
+      ],
+      "actorDocument": "living-blueprints/examples/crumb/Actors/customer.md",
+      "supportingActors": [
+        {
+          "name": "Card processor",
+          "actorDocument": "living-blueprints/examples/crumb/Actors/card-processor.md"
+        }
+      ]
+    },
+    {
+      "id": "hand-over",
+      "name": "Mark an order ready and collected",
+      "description": "The baker tells the system the bread is ready, and later that it left the shop.",
+      "sources": [
+        {
+          "path": "living-blueprints/examples/crumb/api/orders.js",
+          "symbol": "OrderService.markReady"
+        }
+      ],
+      "actor": "living-blueprints/examples/crumb/Baker",
+      "goal": "The customer knows to come, and the order is closed when they do.",
+      "preconditions": [
+        "The order is paid."
+      ],
+      "postconditions": [
+        "The order is collected."
+      ],
+      "flow": [
+        {
+          "id": "ready",
+          "actor": "living-blueprints/examples/crumb/Baker",
+          "action": "Marks the order ready.",
+          "sources": [
+            {
+              "path": "living-blueprints/examples/crumb/api/server.js",
+              "symbol": "fetch"
+            }
+          ],
+          "participantKind": "actor",
+          "actorDocument": "living-blueprints/examples/crumb/Actors/baker.md"
+        },
+        {
+          "id": "emit",
+          "actor": "living-blueprints/examples/crumb/Order API",
+          "action": "Records it and sends the ready event to the notifier.",
+          "sources": [
+            {
+              "path": "living-blueprints/examples/crumb/api/orders.js",
+              "symbol": "OrderService.markReady"
+            }
+          ],
+          "participantKind": "system"
+        },
+        {
+          "id": "text",
+          "actor": "living-blueprints/examples/crumb/SMS provider",
+          "action": "Delivers the text to the customer.",
+          "sources": [
+            {
+              "path": "living-blueprints/examples/crumb/notifier/notifier.js",
+              "symbol": "ReadyNotifier.sendText"
+            }
+          ],
+          "participantKind": "actor",
+          "actorDocument": "living-blueprints/examples/crumb/Actors/sms-provider.md"
+        },
+        {
+          "id": "collect",
+          "actor": "living-blueprints/examples/crumb/Baker",
+          "action": "Marks the order collected at the counter.",
+          "sources": [
+            {
+              "path": "living-blueprints/examples/crumb/api/orders.js",
+              "symbol": "OrderService.collect"
+            }
+          ],
+          "participantKind": "actor",
+          "actorDocument": "living-blueprints/examples/crumb/Actors/baker.md"
+        }
+      ],
+      "alternatives": [
+        {
+          "atStep": "text",
+          "condition": "The customer gave no phone number.",
+          "outcome": "No text is sent; the customer finds out at the counter.",
+          "sources": [
+            {
+              "path": "living-blueprints/examples/crumb/notifier/notifier.js",
+              "symbol": "ReadyNotifier.onReady"
+            }
+          ]
+        }
+      ],
+      "actorDocument": "living-blueprints/examples/crumb/Actors/baker.md",
+      "supportingActors": [
+        {
+          "name": "SMS provider",
+          "actorDocument": "living-blueprints/examples/crumb/Actors/sms-provider.md"
+        }
+      ]
+    }
+  ],
+  "relatedViews": [
+    {
+      "kind": "operation",
+      "folder": "living-blueprints/examples/crumb/api",
+      "path": "living-blueprints/examples/crumb/api/.dev/operation.json",
+      "relationship": "The operations the steps call."
+    },
+    {
+      "kind": "user-journey",
+      "folder": "living-blueprints/examples/crumb",
+      "path": "living-blueprints/examples/crumb/.dev/user-journey.json",
+      "relationship": "The journeys these use cases are stages of."
+    }
+  ]
+}
