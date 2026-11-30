@@ -1,0 +1,27 @@
+{
+  "kind": "verification",
+  "title": "Order API verification",
+  "description": "Fictional example of Crumb, a made-up bakery pre-order app; not a description of any real system.",
+  "entities": [
+    {
+      "id": "slot-never-oversold",
+      "title": "A slot is never oversold",
+      "summary": "Eleven simultaneous reservations leave eight.",
+      "subject": [
+        {
+          "ref": "api#feature/slot-capacity"
+        }
+      ],
+      "criteria": [
+        "Concurrent reservations for one slot never exceed its capacity"
+      ],
+      "checks": [
+        {
+          "type": "automated",
+          "path": "api/orders.test.js",
+          "symbol": "a slot is never oversold"
+        }
+      ]
+    }
+  ]
+}

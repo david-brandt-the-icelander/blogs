@@ -1,0 +1,21 @@
+{
+  "kind": "runbooks",
+  "title": "Order API runbooks",
+  "description": "Fictional example of Crumb, a made-up bakery pre-order app; not a description of any real system.",
+  "entities": [
+    {
+      "id": "charged-but-placed",
+      "title": "Charged, but the order is still placed",
+      "summary": "Reconcile an order whose charge succeeded but whose status did not move.",
+      "purpose": "recover",
+      "when": "A customer shows a receipt and the baker's list does not have the order.",
+      "steps": [
+        "Find the order by number",
+        "Look up the charge at the card processor by the order id",
+        "If it succeeded, mark the order paid by hand",
+        "If not, ask the customer to pay again"
+      ],
+      "verify": "The order is on the baker's list."
+    }
+  ]
+}

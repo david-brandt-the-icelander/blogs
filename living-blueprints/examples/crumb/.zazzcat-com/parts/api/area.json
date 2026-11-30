@@ -1,0 +1,24 @@
+{
+  "kind": "area",
+  "title": "Order API",
+  "description": "Fictional example of Crumb, a made-up bakery pre-order app; not a description of any real system.",
+  "entities": [
+    {
+      "id": "folder",
+      "title": "Order API",
+      "summary": "Takes orders, keeps the schedule and charges cards.",
+      "purpose": "The one place that decides whether an order exists, is paid and is ready.",
+      "boundaries": [
+        "Does not text customers; it sends an event",
+        "Never stores a card number"
+      ],
+      "evidenceStatus": "source-verified",
+      "sources": [
+        {
+          "path": "api/server.js",
+          "symbol": "fetch"
+        }
+      ]
+    }
+  ]
+}

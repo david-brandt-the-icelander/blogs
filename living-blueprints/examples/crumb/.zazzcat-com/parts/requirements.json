@@ -1,0 +1,62 @@
+{
+  "kind": "requirements",
+  "title": "Crumb requirements",
+  "description": "Fictional example of Crumb, a made-up bakery pre-order app; not a description of any real system.",
+  "entities": [
+    {
+      "id": "slot-never-oversold",
+      "title": "A slot is never oversold",
+      "summary": "No more orders than a slot holds.",
+      "statement": "A pickup slot holds at most eight orders, however many customers order at once.",
+      "rationale": "The baker's oven and counter cannot serve more in fifteen minutes.",
+      "priority": "must",
+      "acceptanceCriteria": [
+        "Eleven simultaneous orders for one slot leave eight orders and three refusals"
+      ],
+      "realizedBy": [
+        {
+          "ref": "api#feature/slot-capacity"
+        }
+      ],
+      "evidenceStatus": "source-verified",
+      "origin": "Vision: nobody queues for Saturday bread"
+    },
+    {
+      "id": "paid-before-baked",
+      "title": "Only paid orders are baked",
+      "summary": "The baker's list holds paid orders only.",
+      "statement": "An order appears on the baker's list only after its card has been charged.",
+      "rationale": "Unpaid orders are the main reason bread is left over.",
+      "priority": "must",
+      "acceptanceCriteria": [
+        "A placed but unpaid order is absent from the baker's list",
+        "An order unpaid after ten minutes is cancelled and its slot released"
+      ],
+      "realizedBy": [
+        {
+          "ref": "api#feature/unpaid-expiry"
+        }
+      ],
+      "evidenceStatus": "source-verified",
+      "origin": "Vision: every loaf is baked for someone who has paid for it"
+    },
+    {
+      "id": "told-when-ready",
+      "title": "Customers are told when their order is ready",
+      "summary": "A text, for customers who gave a number.",
+      "statement": "A customer who gave a phone number is texted within a minute of the baker marking their order ready.",
+      "priority": "should",
+      "acceptanceCriteria": [
+        "A ready order with a phone number produces one text",
+        "A ready order without one produces none"
+      ],
+      "realizedBy": [
+        {
+          "ref": "api#feature/ready-text"
+        }
+      ],
+      "evidenceStatus": "proposed",
+      "origin": "Customer interviews, autumn"
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "kind": "class",
+  "title": "Crumb order API classes",
+  "description": "Fictional example of Crumb, a made-up bakery pre-order app; not a description of any real system.",
+  "sources": [
+    {
+      "path": "api/orders.js",
+      "symbol": "Order"
+    }
+  ],
+  "types": [
+    {
+      "id": "api.Order",
+      "name": "Order",
+      "kind": "class",
+      "sources": [
+        "api/orders.js"
+      ],
+      "members": [
+        "choosePickupSlot(slot)",
+        "pay()",
+        "markReady()",
+        "collect()",
+        "cancel()",
+        "refund()",
+        "status: OrderStatus"
+      ]
+    },
+    {
+      "id": "api.OrderStatus",
+      "name": "OrderStatus",
+      "kind": "enum",
+      "sources": [
+        "api/orders.js"
+      ],
+      "members": [
+        "PLACED",
+        "PAID",
+        "READY",
+        "COLLECTED",
+        "CANCELLED",
+        "REFUNDED"
+      ]
+    },
+    {
+      "id": "api.OrderService",
+      "name": "OrderService",
+      "kind": "class",
+      "sources": [
+        "api/orders.js"
+      ],
+      "members": [
+        "create(request)",
+        "slots(request)",
+        "pay(request)",
+        "markReady(request)",
+        "collect(request)",
+        "cancel(request)",
+        "expireUnpaid()"
+      ]
+    },
+    {
+      "id": "api.SlotFullError",
+      "name": "SlotFullError",
+      "kind": "class",
+      "sources": [
+        "api/orders.js"
+      ],
+      "members": []
+    },
+    {
+      "id": "api.Error",
+      "name": "Error",
+      "kind": "class",
+      "sources": [
+        "api/orders.js"
+      ],
+      "members": [],
+      "external": true
+    },
+    {
+      "id": "api.PickupSchedule",
+      "name": "PickupSchedule",
+      "kind": "class",
+      "sources": [
+        "api/pickup.js"
+      ],
+      "members": [
+        "reserve(slot)",
+        "release(slot)",
+        "isOpen(day, now)",
+        "SLOT_CAPACITY = 8",
+        "CUTOFF_HOUR = 20"
+      ]
+    },
+    {
+      "id": "api.PaymentGateway",
+      "name": "PaymentGateway",
+      "kind": "interface",
+      "sources": [
+        "api/payments.js"
+      ],
+      "members": [
+        "charge(orderId, amount, card)",
+        "refund(orderId)"
+      ]
+    },
+    {
+      "id": "api.CardPayments",
+      "name": "CardPayments",
+      "kind": "class",
+      "sources": [
+        "api/payments.js"
+      ],
+      "members": [
+        "charge(orderId, amount, card)",
+        "refund(orderId)"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from": "api.OrderService",
+      "to": "api.Order",
+      "kind": "depends-on",
+      "description": "Creates orders and moves them between states."
+    },
+    {
+      "from": "api.Order",
+      "to": "api.OrderStatus",
+      "kind": "depends-on",
+      "description": "Holds its current status."
+    },
+    {
+      "from": "api.OrderService",
+      "to": "api.PickupSchedule",
+      "kind": "depends-on",
+      "description": "Reserves and releases places."
+    },
+    {
+      "from": "api.OrderService",
+      "to": "api.PaymentGateway",
+      "kind": "depends-on",
+      "description": "Charges and refunds through the interface."
+    },
+    {
+      "from": "api.CardPayments",
+      "to": "api.PaymentGateway",
+      "kind": "implements",
+      "description": "The only implementation, over the card processor's API."
+    },
+    {
+      "from": "api.PickupSchedule",
+      "to": "api.SlotFullError",
+      "kind": "depends-on",
+      "description": "Throws it when a slot is full."
+    },
+    {
+      "from": "api.SlotFullError",
+      "to": "api.Error",
+      "kind": "inherits",
+      "description": "An ordinary error with a name of its own."
+    }
+  ]
+}

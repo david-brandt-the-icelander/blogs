@@ -1,0 +1,46 @@
+{
+  "kind": "backlog",
+  "title": "Order API backlog",
+  "description": "Fictional example of Crumb, a made-up bakery pre-order app; not a description of any real system.",
+  "entities": [
+    {
+      "id": "waitlist",
+      "title": "Waitlist for full slots",
+      "type": "feature",
+      "status": "accepted",
+      "priority": "medium",
+      "summary": "A customer who finds a slot full may join a waitlist and is told if a place opens.",
+      "origin": {
+        "kind": "feedback",
+        "by": "The baker",
+        "date": "2026-11-14"
+      },
+      "acceptanceCriteria": [
+        "A cancelled order offers its place to the first on the list",
+        "The offer lapses after ten minutes"
+      ],
+      "evidenceStatus": "proposed"
+    },
+    {
+      "id": "ready-text-retry",
+      "title": "Retry a failed text",
+      "type": "defect",
+      "status": "proposed",
+      "summary": "A text the provider refuses once is never sent again.",
+      "expected": "A failed send is retried twice.",
+      "observed": "The failure is logged and forgotten.",
+      "origin": {
+        "kind": "review",
+        "by": "Reviewing agent",
+        "date": "2026-11-20"
+      },
+      "evidenceStatus": "documented",
+      "sources": [
+        {
+          "path": "notifier/notifier.js",
+          "symbol": "ReadyNotifier.sendText"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "kind": "capability",
+  "title": "Crumb order API capabilities",
+  "description": "Fictional example of Crumb, a made-up bakery pre-order app; not a description of any real system.",
+  "sources": [
+    {
+      "path": "api/orders.js",
+      "symbol": "OrderService"
+    }
+  ],
+  "entities": [
+    {
+      "id": "order-taking",
+      "name": "Order taking",
+      "description": "Reserves slots and takes payment.",
+      "sources": [
+        {
+          "path": "api/orders.js",
+          "symbol": "OrderService.create"
+        }
+      ],
+      "responsibility": "Turns a cart and a slot into a paid order, or into nothing.",
+      "operations": [
+        {
+          "path": "api/orders.js",
+          "symbol": "OrderService.create"
+        },
+        {
+          "path": "api/orders.js",
+          "symbol": "OrderService.pay"
+        },
+        {
+          "path": "api/orders.js",
+          "symbol": "OrderService.cancel"
+        }
+      ],
+      "access": [
+        "Anyone may place, pay for and cancel an order, knowing only its number.",
+        "Nobody but the system moves an order past paid."
+      ]
+    },
+    {
+      "id": "order-fulfilment",
+      "name": "Order fulfilment",
+      "description": "Tells the customer and closes the order.",
+      "sources": [
+        {
+          "path": "api/orders.js",
+          "symbol": "OrderService.markReady"
+        }
+      ],
+      "responsibility": "Marks orders ready and collected, and lets the notifier know.",
+      "operations": [
+        {
+          "path": "api/orders.js",
+          "symbol": "OrderService.markReady"
+        },
+        {
+          "path": "api/orders.js",
+          "symbol": "OrderService.collect"
+        }
+      ],
+      "access": [
+        "Only signed-in staff may mark an order ready or collected."
+      ]
+    }
+  ],
+  "relatedViews": [
+    {
+      "ref": "api#feature",
+      "relationship": "The behaviour these capabilities offer."
+    },
+    {
+      "ref": "api#operation",
+      "relationship": "The operations through which they are reached."
+    }
+  ]
+}

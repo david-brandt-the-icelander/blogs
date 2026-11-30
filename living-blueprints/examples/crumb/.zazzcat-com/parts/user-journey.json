@@ -1,0 +1,162 @@
+{
+  "kind": "user-journey",
+  "title": "Crumb journeys",
+  "description": "Fictional example of Crumb, a made-up bakery pre-order app; not a description of any real system.",
+  "sources": [
+    {
+      "path": "docs/customer-guide.md",
+      "symbol": "Ordering for Saturday"
+    }
+  ],
+  "entities": [
+    {
+      "id": "saturday-bread",
+      "name": "Saturday bread, ordered on Thursday",
+      "description": "A customer reserves loaves, pays, waits for the text and collects them.",
+      "sources": [
+        {
+          "path": "docs/customer-guide.md",
+          "symbol": "Ordering for Saturday"
+        }
+      ],
+      "persona": "Customer",
+      "goal": "Warm bread on Saturday morning, with no queue.",
+      "stages": [
+        {
+          "id": "browse",
+          "context": "Thursday evening, on a phone.",
+          "touchpoint": "Storefront",
+          "action": "Picks two loaves and a pickup slot.",
+          "outcome": "A cart with a reserved-looking slot.",
+          "sources": [
+            {
+              "path": "web/storefront.js",
+              "symbol": "Storefront.showPickupSlots"
+            }
+          ]
+        },
+        {
+          "id": "pay",
+          "context": "Still on the phone.",
+          "touchpoint": "Card form",
+          "action": "Pays by card within ten minutes.",
+          "outcome": "The order is paid and the slot is theirs.",
+          "sources": [
+            {
+              "path": "web/storefront.js",
+              "symbol": "Storefront.placeOrder"
+            },
+            {
+              "path": "docs/customer-guide.md",
+              "symbol": "Paying"
+            }
+          ]
+        },
+        {
+          "id": "text",
+          "context": "Saturday morning.",
+          "touchpoint": "Text message",
+          "action": "Reads the text that the order is ready.",
+          "outcome": "They know when to walk over.",
+          "sources": [
+            {
+              "path": "notifier/notifier.js",
+              "symbol": "ReadyNotifier.onReady"
+            }
+          ]
+        },
+        {
+          "id": "collect",
+          "context": "At the counter.",
+          "touchpoint": "Counter",
+          "action": "Says their name and takes the bread.",
+          "outcome": "The order is collected.",
+          "sources": [
+            {
+              "path": "docs/customer-guide.md",
+              "symbol": "Collecting"
+            }
+          ]
+        }
+      ],
+      "actorRef": ".#actor/customer",
+      "supportingActors": [
+        {
+          "name": "Baker",
+          "actorRef": ".#actor/baker"
+        },
+        {
+          "name": "SMS provider",
+          "actorRef": ".#actor/sms-provider"
+        }
+      ]
+    },
+    {
+      "id": "bakers-morning",
+      "name": "The baker's Saturday morning",
+      "description": "The baker reads what to bake, bakes it and marks orders ready as they come out.",
+      "sources": [
+        {
+          "path": "api/server.js",
+          "symbol": "fetch"
+        }
+      ],
+      "persona": "Baker",
+      "goal": "Every paid order is ready in its slot.",
+      "stages": [
+        {
+          "id": "read",
+          "context": "Before dawn.",
+          "touchpoint": "Counter tablet",
+          "action": "Reads the paid orders by slot.",
+          "outcome": "A bake list.",
+          "sources": [
+            {
+              "path": "api/orders.js",
+              "symbol": "OrderService.slots"
+            }
+          ]
+        },
+        {
+          "id": "ready",
+          "context": "As each batch comes out.",
+          "touchpoint": "Counter tablet",
+          "action": "Marks the batch's orders ready.",
+          "outcome": "Each customer is texted.",
+          "sources": [
+            {
+              "path": "api/orders.js",
+              "symbol": "OrderService.markReady"
+            }
+          ]
+        },
+        {
+          "id": "handover",
+          "context": "At the counter.",
+          "touchpoint": "Counter tablet",
+          "action": "Marks the order collected.",
+          "outcome": "The order is closed.",
+          "sources": [
+            {
+              "path": "api/orders.js",
+              "symbol": "OrderService.collect"
+            }
+          ]
+        }
+      ],
+      "actorRef": ".#actor/baker",
+      "supportingActors": [
+        {
+          "name": "Customer",
+          "actorRef": ".#actor/customer"
+        }
+      ]
+    }
+  ],
+  "relatedViews": [
+    {
+      "ref": "api#use-case",
+      "relationship": "The use cases behind these stages."
+    }
+  ]
+}
