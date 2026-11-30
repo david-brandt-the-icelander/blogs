@@ -1,7 +1,7 @@
 {
   "kind": "use-case",
-  "title": "Crumb order use cases",
-  "description": "Fictional example of Crumb, a made-up bakery pre-order app; not a description of any real system.",
+  "title": "Order API use cases",
+  "description": "A customer placing and paying for an order, and the baker handing it over.",
   "sources": [
     {
       "path": "api/orders.js",
@@ -19,7 +19,7 @@
           "symbol": "OrderService.create"
         }
       ],
-      "actor": "living-blueprints/examples/crumb/Customer",
+      "actor": "Customer",
       "goal": "A paid order holding a slot.",
       "preconditions": [
         "The slot's day has not passed its cutoff."
@@ -30,9 +30,13 @@
       "flow": [
         {
           "id": "choose",
-          "actor": "living-blueprints/examples/crumb/Customer",
+          "actor": "Customer",
           "action": "Picks loaves and a pickup slot.",
           "sources": [
+            {
+              "path": "web/storefront.js",
+              "symbol": "Storefront.showPickupSlots"
+            },
             {
               "path": "web/storefront.js",
               "symbol": "Storefront.placeOrder"
@@ -43,7 +47,7 @@
         },
         {
           "id": "reserve",
-          "actor": "living-blueprints/examples/crumb/Order API",
+          "actor": "Order API",
           "action": "Creates the order and takes one place in the slot.",
           "sources": [
             {
@@ -55,7 +59,7 @@
         },
         {
           "id": "charge",
-          "actor": "living-blueprints/examples/crumb/Card processor",
+          "actor": "Card processor",
           "action": "Charges the card once for the order.",
           "sources": [
             {
@@ -68,7 +72,7 @@
         },
         {
           "id": "confirm",
-          "actor": "living-blueprints/examples/crumb/Order API",
+          "actor": "Order API",
           "action": "Marks the order paid and puts it on the baker's list.",
           "sources": [
             {
@@ -98,6 +102,10 @@
           "sources": [
             {
               "path": "api/orders.js",
+              "symbol": "OrderService.pay"
+            },
+            {
+              "path": "api/orders.js",
               "symbol": "OrderService.expireUnpaid"
             }
           ]
@@ -121,7 +129,7 @@
           "symbol": "OrderService.markReady"
         }
       ],
-      "actor": "living-blueprints/examples/crumb/Baker",
+      "actor": "Baker",
       "goal": "The customer knows to come, and the order is closed when they do.",
       "preconditions": [
         "The order is paid."
@@ -132,12 +140,12 @@
       "flow": [
         {
           "id": "ready",
-          "actor": "living-blueprints/examples/crumb/Baker",
+          "actor": "Baker",
           "action": "Marks the order ready.",
           "sources": [
             {
               "path": "api/server.js",
-              "symbol": "fetch"
+              "symbol": "fetch (/ready)"
             }
           ],
           "participantKind": "actor",
@@ -145,7 +153,7 @@
         },
         {
           "id": "emit",
-          "actor": "living-blueprints/examples/crumb/Order API",
+          "actor": "Order API",
           "action": "Records it and sends the ready event to the notifier.",
           "sources": [
             {
@@ -157,7 +165,7 @@
         },
         {
           "id": "text",
-          "actor": "living-blueprints/examples/crumb/SMS provider",
+          "actor": "SMS provider",
           "action": "Delivers the text to the customer.",
           "sources": [
             {
@@ -170,7 +178,7 @@
         },
         {
           "id": "collect",
-          "actor": "living-blueprints/examples/crumb/Baker",
+          "actor": "Baker",
           "action": "Marks the order collected at the counter.",
           "sources": [
             {
@@ -200,6 +208,10 @@
         {
           "name": "SMS provider",
           "actorRef": ".#actor/sms-provider"
+        },
+        {
+          "name": "Customer",
+          "actorRef": ".#actor/customer"
         }
       ]
     }
@@ -212,6 +224,10 @@
     {
       "ref": ".#user-journey",
       "relationship": "The journeys these use cases are stages of."
+    },
+    {
+      "ref": "api#Order",
+      "relationship": "The states an order passes through."
     }
   ]
 }

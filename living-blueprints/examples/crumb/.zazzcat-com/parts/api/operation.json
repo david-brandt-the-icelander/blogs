@@ -1,7 +1,7 @@
 {
   "kind": "operation",
-  "title": "Crumb order API operations",
-  "description": "Fictional example of Crumb, a made-up bakery pre-order app; not a description of any real system.",
+  "title": "Order API operations",
+  "description": "The six HTTP routes of the order API, who may call them and how they fail.",
   "sources": [
     {
       "path": "api/server.js",
@@ -150,6 +150,10 @@
     {
       "ref": "api#use-case",
       "relationship": "The use cases that call these operations."
+    },
+    {
+      "ref": "api#capability",
+      "relationship": "The capabilities these operations carry out."
     }
   ]
 }

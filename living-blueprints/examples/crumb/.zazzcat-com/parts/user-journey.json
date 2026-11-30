@@ -1,7 +1,7 @@
 {
   "kind": "user-journey",
   "title": "Crumb journeys",
-  "description": "Fictional example of Crumb, a made-up bakery pre-order app; not a description of any real system.",
+  "description": "A customer's Saturday order from Thursday evening to the counter, and the baker's morning that serves it.",
   "sources": [
     {
       "path": "docs/customer-guide.md",
@@ -62,6 +62,10 @@
             {
               "path": "notifier/notifier.js",
               "symbol": "ReadyNotifier.onReady"
+            },
+            {
+              "path": "notifier/notifier.js",
+              "symbol": "ReadyNotifier.sendText"
             }
           ]
         },
@@ -157,6 +161,10 @@
     {
       "ref": "api#use-case",
       "relationship": "The use cases behind these stages."
+    },
+    {
+      "ref": "notifier#feature",
+      "relationship": "The text in the customer's Saturday morning."
     }
   ]
 }

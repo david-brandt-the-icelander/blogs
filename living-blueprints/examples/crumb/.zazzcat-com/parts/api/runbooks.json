@@ -1,7 +1,7 @@
 {
   "kind": "runbooks",
   "title": "Order API runbooks",
-  "description": "Fictional example of Crumb, a made-up bakery pre-order app; not a description of any real system.",
+  "description": "What the shop does when an order and its charge disagree.",
   "entities": [
     {
       "id": "charged-but-placed",

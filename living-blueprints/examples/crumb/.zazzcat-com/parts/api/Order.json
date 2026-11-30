@@ -1,15 +1,19 @@
 {
   "kind": "state",
-  "id": "api.Order",
-  "title": "Order state diagram",
-  "description": "Fictional example of Crumb, a made-up bakery pre-order app; not a description of any real system.",
+  "id": "Order",
+  "title": "The life of an order",
+  "description": "An order from placed to collected, cancelled or refunded.",
   "sources": [
     {
       "path": "api/orders.js",
       "symbol": "Order"
+    },
+    {
+      "path": "api/orders.js",
+      "symbol": "OrderService"
     }
   ],
-  "machine": "api.Order",
+  "machine": "Order",
   "initialState": "placed",
   "states": [
     {
@@ -58,7 +62,7 @@
     {
       "from": "placed",
       "to": "cancelled",
-      "trigger": "cancel()",
+      "trigger": "cancel() or expireUnpaid()",
       "guard": "The customer cancelled, or ten minutes passed",
       "action": "Release the slot place."
     },
@@ -72,7 +76,7 @@
     {
       "from": "paid",
       "to": "refunded",
-      "trigger": "refund()",
+      "trigger": "cancel() of a paid order",
       "guard": "Before ready",
       "action": "Refund the charge and release the slot place."
     },

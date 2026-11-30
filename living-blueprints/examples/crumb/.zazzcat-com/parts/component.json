@@ -1,11 +1,23 @@
 {
   "kind": "component",
-  "title": "Crumb",
-  "description": "Fictional example of Crumb, a made-up bakery pre-order app; not a description of any real system.",
+  "title": "Crumb: its parts",
+  "description": "The storefront, the order API and the notifier, and the outside services they rely on.",
   "sources": [
     {
       "path": "README.md",
       "symbol": "Crumb"
+    },
+    {
+      "path": "web/storefront.js",
+      "symbol": "Storefront"
+    },
+    {
+      "path": "api/server.js",
+      "symbol": "fetch"
+    },
+    {
+      "path": "notifier/notifier.js",
+      "symbol": "ReadyNotifier"
     }
   ],
   "components": [
@@ -38,13 +50,15 @@
       "id": "card-processor",
       "name": "Card processor",
       "responsibility": "Charges and refunds cards.",
-      "external": true
+      "external": true,
+      "actor": ".#actor/card-processor"
     },
     {
       "id": "sms-provider",
       "name": "SMS provider",
       "responsibility": "Delivers text messages.",
-      "external": true
+      "external": true,
+      "actor": ".#actor/sms-provider"
     }
   ],
   "relationships": [

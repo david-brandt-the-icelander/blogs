@@ -1,7 +1,7 @@
 {
   "kind": "vision",
   "title": "Why Crumb exists",
-  "description": "Fictional example of Crumb, a made-up bakery pre-order app; not a description of any real system.",
+  "description": "Why the bakery wants pre-orders, and how it will know they work.",
   "entities": [
     {
       "id": "vision",

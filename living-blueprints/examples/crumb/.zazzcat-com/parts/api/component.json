@@ -1,7 +1,7 @@
 {
   "kind": "component",
-  "title": "Crumb order API",
-  "description": "Fictional example of Crumb, a made-up bakery pre-order app; not a description of any real system.",
+  "title": "Order API: its parts",
+  "description": "The router, the order service, the pickup schedule and the payment adapter, and what they call.",
   "sources": [
     {
       "path": "api/server.js",
@@ -43,7 +43,8 @@
       "id": "card-processor",
       "name": "Card processor",
       "responsibility": "Charges and refunds cards.",
-      "external": true
+      "external": true,
+      "actor": ".#actor/card-processor"
     }
   ],
   "relationships": [
@@ -76,6 +77,12 @@
       "to": "card-processor",
       "kind": "depends-on",
       "description": "Calls its HTTPS API."
+    },
+    {
+      "from": "orders",
+      "to": "orders-db",
+      "kind": "depends-on",
+      "description": "Inserts orders and moves their status."
     }
   ]
 }

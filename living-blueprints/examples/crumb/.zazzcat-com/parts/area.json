@@ -1,10 +1,10 @@
 {
   "kind": "area",
   "title": "Crumb",
-  "description": "Fictional example of Crumb, a made-up bakery pre-order app; not a description of any real system.",
+  "description": "What Crumb is for, and what it leaves to the shop.",
   "entities": [
     {
-      "id": "folder",
+      "id": "crumb",
       "title": "Crumb",
       "summary": "A bakery's pre-order system: storefront, order API and ready notifier.",
       "purpose": "Lets regulars reserve and pay for bread, tells the baker what to bake and tells customers when it is ready.",

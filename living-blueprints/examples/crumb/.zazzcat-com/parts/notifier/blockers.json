@@ -1,0 +1,34 @@
+{
+  "kind": "blockers",
+  "title": "Ready notifier blockers",
+  "description": "What stops the notifier going live.",
+  "entities": [
+    {
+      "id": "sms-sender-registration",
+      "title": "SMS sender name not registered",
+      "summary": "The provider blocks texts from an unregistered sender name.",
+      "status": "open",
+      "blocked": [
+        {
+          "ref": ".#roadmap/m1",
+          "description": "Ready texts cannot go live, so the milestone cannot close."
+        },
+        {
+          "ref": "notifier#backlog/ready-text-retry",
+          "description": "Retries cannot be tried against the provider until it accepts texts."
+        }
+      ],
+      "cause": "Registration takes the provider ten working days and needs the shop owner's papers.",
+      "unblockWhen": "The provider confirms the registration.",
+      "canUnblock": "The shop owner",
+      "since": "2026-11-18",
+      "relationships": [
+        {
+          "relation": "affects",
+          "ref": "notifier#feature/ready-text"
+        }
+      ],
+      "evidenceStatus": "documented"
+    }
+  ]
+}

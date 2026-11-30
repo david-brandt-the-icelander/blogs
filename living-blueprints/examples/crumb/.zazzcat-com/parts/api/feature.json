@@ -1,7 +1,7 @@
 {
   "kind": "feature",
-  "title": "Crumb order API features",
-  "description": "Fictional example of Crumb, a made-up bakery pre-order app; not a description of any real system.",
+  "title": "Order API features",
+  "description": "Slot capacity, the expiry of unpaid orders and refunds until ready.",
   "sources": [
     {
       "path": "api/pickup.js",
@@ -83,34 +83,16 @@
           "symbol": "CardPayments.refund"
         }
       ]
-    },
-    {
-      "id": "ready-text",
-      "name": "Text when ready",
-      "description": "The customer is texted once.",
-      "sources": [
-        {
-          "path": "notifier/notifier.js",
-          "symbol": "ReadyNotifier.onReady"
-        }
-      ],
-      "behavior": "One text per ready order, only if a phone number was given.",
-      "outcome": "Customers arrive when the bread is warm.",
-      "constraints": [
-        "No number, no text."
-      ],
-      "implementation": [
-        {
-          "path": "notifier/notifier.js",
-          "symbol": "ReadyNotifier.onReady"
-        }
-      ]
     }
   ],
   "relatedViews": [
     {
       "ref": "api#capability",
       "relationship": "The capabilities these features belong to."
+    },
+    {
+      "ref": "api#operation",
+      "relationship": "The operations that carry them out."
     }
   ]
 }

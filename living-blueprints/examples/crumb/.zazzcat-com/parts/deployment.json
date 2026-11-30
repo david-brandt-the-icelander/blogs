@@ -1,7 +1,7 @@
 {
   "kind": "deployment",
-  "title": "Crumb deployment",
-  "description": "Fictional example of Crumb, a made-up bakery pre-order app; not a description of any real system.",
+  "title": "Where Crumb runs",
+  "description": "Two Workers and a database on one edge platform, the clients that call them and the services they call.",
   "sources": [
     {
       "path": "api/wrangler.jsonc",
@@ -73,7 +73,7 @@
       "name": "Storefront bundle",
       "source": "web/storefront.js",
       "deployedTo": "customer-browser",
-      "description": "Loaded from the API Worker and run in the customer's browser."
+      "description": "The storefront's script, run in the customer's browser."
     },
     {
       "id": "api",
@@ -137,7 +137,7 @@
       "from": "api-worker",
       "to": "notifier-worker",
       "kind": "routes",
-      "description": "Forwards each ready event."
+      "description": "Forwards each ready event over a service binding."
     },
     {
       "from": "notifier-worker",

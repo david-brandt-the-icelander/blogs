@@ -1,10 +1,10 @@
 {
   "kind": "area",
   "title": "Storefront",
-  "description": "Fictional example of Crumb, a made-up bakery pre-order app; not a description of any real system.",
+  "description": "What the storefront is for, and where it stops.",
   "entities": [
     {
-      "id": "folder",
+      "id": "web",
       "title": "Storefront",
       "summary": "What the customer sees.",
       "purpose": "Shows loaves and pickup slots, keeps the cart and takes the card.",

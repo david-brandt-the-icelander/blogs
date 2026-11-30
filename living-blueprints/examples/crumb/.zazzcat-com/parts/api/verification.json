@@ -1,7 +1,7 @@
 {
   "kind": "verification",
   "title": "Order API verification",
-  "description": "Fictional example of Crumb, a made-up bakery pre-order app; not a description of any real system.",
+  "description": "How anyone can tell a slot is never oversold.",
   "entities": [
     {
       "id": "slot-never-oversold",
@@ -20,6 +20,12 @@
           "type": "automated",
           "path": "api/orders.test.js",
           "symbol": "a slot is never oversold"
+        }
+      ],
+      "relationships": [
+        {
+          "relation": "verifies",
+          "ref": ".#requirements/slot-never-oversold"
         }
       ]
     }

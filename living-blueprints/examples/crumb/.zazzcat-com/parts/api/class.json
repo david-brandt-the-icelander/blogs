@@ -1,7 +1,7 @@
 {
   "kind": "class",
-  "title": "Crumb order API classes",
-  "description": "Fictional example of Crumb, a made-up bakery pre-order app; not a description of any real system.",
+  "title": "Order API types",
+  "description": "The order, its status, the service that moves it, the schedule and the payment gateway.",
   "sources": [
     {
       "path": "api/orders.js",
@@ -10,24 +10,27 @@
   ],
   "types": [
     {
-      "id": "api.Order",
+      "id": "Order",
       "name": "Order",
       "kind": "class",
       "sources": [
         "api/orders.js"
       ],
       "members": [
+        "id",
+        "items",
+        "slot",
+        "status: OrderStatus",
         "choosePickupSlot(slot)",
         "pay()",
         "markReady()",
         "collect()",
         "cancel()",
-        "refund()",
-        "status: OrderStatus"
+        "refund()"
       ]
     },
     {
-      "id": "api.OrderStatus",
+      "id": "OrderStatus",
       "name": "OrderStatus",
       "kind": "enum",
       "sources": [
@@ -43,7 +46,7 @@
       ]
     },
     {
-      "id": "api.OrderService",
+      "id": "OrderService",
       "name": "OrderService",
       "kind": "class",
       "sources": [
@@ -60,7 +63,7 @@
       ]
     },
     {
-      "id": "api.SlotFullError",
+      "id": "SlotFullError",
       "name": "SlotFullError",
       "kind": "class",
       "sources": [
@@ -69,7 +72,7 @@
       "members": []
     },
     {
-      "id": "api.Error",
+      "id": "Error",
       "name": "Error",
       "kind": "class",
       "sources": [
@@ -79,7 +82,7 @@
       "external": true
     },
     {
-      "id": "api.PickupSchedule",
+      "id": "PickupSchedule",
       "name": "PickupSchedule",
       "kind": "class",
       "sources": [
@@ -94,19 +97,19 @@
       ]
     },
     {
-      "id": "api.PaymentGateway",
+      "id": "PaymentGateway",
       "name": "PaymentGateway",
-      "kind": "interface",
+      "kind": "class",
       "sources": [
         "api/payments.js"
       ],
       "members": [
-        "charge(orderId, amount, card)",
-        "refund(orderId)"
+        "charge(orderId, amount, card)  (throws: not implemented)",
+        "refund(orderId)  (throws: not implemented)"
       ]
     },
     {
-      "id": "api.CardPayments",
+      "id": "CardPayments",
       "name": "CardPayments",
       "kind": "class",
       "sources": [
@@ -120,44 +123,44 @@
   ],
   "relationships": [
     {
-      "from": "api.OrderService",
-      "to": "api.Order",
+      "from": "OrderService",
+      "to": "Order",
       "kind": "depends-on",
       "description": "Creates orders and moves them between states."
     },
     {
-      "from": "api.Order",
-      "to": "api.OrderStatus",
+      "from": "Order",
+      "to": "OrderStatus",
       "kind": "depends-on",
       "description": "Holds its current status."
     },
     {
-      "from": "api.OrderService",
-      "to": "api.PickupSchedule",
+      "from": "OrderService",
+      "to": "PickupSchedule",
       "kind": "depends-on",
       "description": "Reserves and releases places."
     },
     {
-      "from": "api.OrderService",
-      "to": "api.PaymentGateway",
+      "from": "OrderService",
+      "to": "PaymentGateway",
       "kind": "depends-on",
-      "description": "Charges and refunds through the interface."
+      "description": "Charges and refunds through the base class."
     },
     {
-      "from": "api.CardPayments",
-      "to": "api.PaymentGateway",
-      "kind": "implements",
-      "description": "The only implementation, over the card processor's API."
+      "from": "CardPayments",
+      "to": "PaymentGateway",
+      "kind": "inherits",
+      "description": "The only subclass: charges and refunds over the card processor's API."
     },
     {
-      "from": "api.PickupSchedule",
-      "to": "api.SlotFullError",
+      "from": "PickupSchedule",
+      "to": "SlotFullError",
       "kind": "depends-on",
       "description": "Throws it when a slot is full."
     },
     {
-      "from": "api.SlotFullError",
-      "to": "api.Error",
+      "from": "SlotFullError",
+      "to": "Error",
       "kind": "inherits",
       "description": "An ordinary error with a name of its own."
     }

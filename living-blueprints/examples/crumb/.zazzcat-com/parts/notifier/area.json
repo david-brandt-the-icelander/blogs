@@ -1,10 +1,10 @@
 {
   "kind": "area",
   "title": "Ready notifier",
-  "description": "Fictional example of Crumb, a made-up bakery pre-order app; not a description of any real system.",
+  "description": "What the ready notifier is for, and where it stops.",
   "entities": [
     {
-      "id": "folder",
+      "id": "notifier",
       "title": "Ready notifier",
       "summary": "Texts a customer when their order is ready.",
       "purpose": "Reacts to a ready event, looks up the customer's number and has the SMS provider deliver one text.",

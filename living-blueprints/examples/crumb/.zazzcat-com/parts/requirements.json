@@ -1,7 +1,7 @@
 {
   "kind": "requirements",
   "title": "Crumb requirements",
-  "description": "Fictional example of Crumb, a made-up bakery pre-order app; not a description of any real system.",
+  "description": "What Crumb must do for customers and the baker, and how anyone can tell.",
   "entities": [
     {
       "id": "slot-never-oversold",
@@ -19,7 +19,13 @@
         }
       ],
       "evidenceStatus": "source-verified",
-      "origin": "Vision: nobody queues for Saturday bread"
+      "origin": "Vision: nobody queues for Saturday bread",
+      "relationships": [
+        {
+          "relation": "verified-by",
+          "ref": "api#verification/slot-never-oversold"
+        }
+      ]
     },
     {
       "id": "paid-before-baked",
@@ -52,7 +58,7 @@
       ],
       "realizedBy": [
         {
-          "ref": "api#feature/ready-text"
+          "ref": "notifier#feature/ready-text"
         }
       ],
       "evidenceStatus": "proposed",

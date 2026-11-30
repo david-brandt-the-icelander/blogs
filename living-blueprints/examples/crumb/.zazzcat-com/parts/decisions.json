@@ -1,7 +1,7 @@
 {
   "kind": "decisions",
   "title": "Crumb decisions",
-  "description": "Fictional example of Crumb, a made-up bakery pre-order app; not a description of any real system.",
+  "description": "Choices about Crumb as a whole: one taken, one waiting on the baker.",
   "entities": [
     {
       "id": "one-database",
@@ -45,14 +45,23 @@
         },
         {
           "title": "For regulars with five collected orders",
-          "consequences": "Needs a history to be kept and a way to blacklist."
+          "consequences": "Needs a history of collected orders and a way to withdraw the privilege."
         }
       ],
       "blocks": [
         {
-          "ref": "api#backlog/waitlist"
+          "ref": "api#backlog/waitlist",
+          "description": "A waitlisted customer offered a place must pay for it; how depends on this choice."
         }
-      ]
+      ],
+      "relationships": [
+        {
+          "relation": "affects",
+          "ref": ".#requirements/paid-before-baked",
+          "description": "Allowing it would break this requirement."
+        }
+      ],
+      "evidenceStatus": "documented"
     }
   ]
 }

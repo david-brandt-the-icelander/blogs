@@ -1,7 +1,7 @@
 {
   "kind": "capability",
-  "title": "Crumb order API capabilities",
-  "description": "Fictional example of Crumb, a made-up bakery pre-order app; not a description of any real system.",
+  "title": "Order API capabilities",
+  "description": "Taking orders, for anyone, and fulfilling them, for staff.",
   "sources": [
     {
       "path": "api/orders.js",
@@ -35,8 +35,8 @@
         }
       ],
       "access": [
-        "Anyone may place, pay for and cancel an order, knowing only its number.",
-        "Nobody but the system moves an order past paid."
+        "Anyone may place an order, and pay for or cancel it knowing only its number.",
+        "Only the system marks an order paid, once the charge has succeeded."
       ]
     },
     {

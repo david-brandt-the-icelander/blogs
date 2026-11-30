@@ -1,7 +1,7 @@
 {
   "kind": "decisions",
   "title": "Order API decisions",
-  "description": "Fictional example of Crumb, a made-up bakery pre-order app; not a description of any real system.",
+  "description": "A choice about the order API that waits on the baker.",
   "entities": [
     {
       "id": "refund-window",
@@ -23,6 +23,14 @@
       "blocks": [
         {
           "ref": "api#backlog/waitlist"
+        }
+      ],
+      "evidenceStatus": "documented",
+      "relationships": [
+        {
+          "relation": "affects",
+          "ref": "api#feature/refund-before-ready",
+          "description": "The feature as the code has it today."
         }
       ]
     }

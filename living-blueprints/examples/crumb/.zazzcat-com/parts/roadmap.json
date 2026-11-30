@@ -1,7 +1,7 @@
 {
   "kind": "roadmap",
   "title": "Crumb roadmap",
-  "description": "Fictional example of Crumb, a made-up bakery pre-order app; not a description of any real system.",
+  "description": "The two milestones: Saturday works, then regulars.",
   "entities": [
     {
       "id": "m1",
@@ -16,7 +16,7 @@
       "status": "in-progress",
       "items": [
         {
-          "ref": "api#backlog/ready-text-retry"
+          "ref": "notifier#backlog/ready-text-retry"
         }
       ]
     },

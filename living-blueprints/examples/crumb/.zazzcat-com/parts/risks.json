@@ -1,7 +1,7 @@
 {
   "kind": "risks",
   "title": "Crumb risks",
-  "description": "Fictional example of Crumb, a made-up bakery pre-order app; not a description of any real system.",
+  "description": "What could stop customers getting their bread, and what is done about it.",
   "entities": [
     {
       "id": "oversell",
@@ -15,7 +15,8 @@
       "relationships": [
         {
           "ref": "api#verification/slot-never-oversold",
-          "relation": "relates-to"
+          "relation": "verified-by",
+          "description": "The test that shows the mitigation holds."
         }
       ]
     },
@@ -29,10 +30,12 @@
       "owner": "Shop owner",
       "relationships": [
         {
-          "ref": "api#blockers/sms-sender-registration",
-          "relation": "relates-to"
+          "ref": "notifier#blockers/sms-sender-registration",
+          "relation": "relates-to",
+          "description": "The registration is under way and blocks launch."
         }
-      ]
+      ],
+      "mitigation": "Register the sender name before launch; customers can still collect without a text."
     }
   ]
 }
